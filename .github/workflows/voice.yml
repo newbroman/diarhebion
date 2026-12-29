@@ -1,0 +1,35 @@
+# Records the proverbs with Bangor University's public-domain Welsh voice (tools/voice/make_voice.py) and puts the
+# files on the branch "claude/voice-output". It publishes nothing and uses no secrets of Martin's.
+name: Record the proverbs
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/voice/**']
+permissions:
+  contents: write
+concurrency:
+  group: voice
+  cancel-in-progress: true
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet 'techiaith-g2p>=1.4.0' onnxruntime numpy
+          base=https://huggingface.co/techiaith/cy_en_GB-bu_tts/resolve/main
+          mkdir model out
+          for f in cy_en_GB-bu_tts-bangor-cc0-medium.onnx cy_en_GB-bu_tts-bangor-cc0-medium.onnx.json; do
+            curl -fsSL -o "model/$f" "$base/$f"; done
+          curl -fsSL -o out/MODEL_README.md "$base/README.md"
+          python tools/voice/make_voice.py model/cy_en_GB-bu_tts-bangor-cc0-medium.onnx android/app/src/main/assets/proverbs.js out
+          (cd model && sha256sum *) > out/SHA256SUMS; pip freeze | grep -i techiaith >> out/SHA256SUMS
+      - run: |
+          cd out && git init -q -b claude/voice-output && git add . \
+            && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Recorded proverbs" \
+            && git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" claude/voice-output

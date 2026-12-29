@@ -1,0 +1,23 @@
+<!-- Drawn by tools/make_icon.js: change it there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:rotation="0" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M54 54C42 40 43 29 54 24C65 29 66 40 54 54Z" android:fillColor="#ffffff" android:strokeColor="#15493d" android:strokeWidth="1" />
+    </group>
+    <group android:rotation="60" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M54 54C42 40 43 29 54 24C65 29 66 40 54 54Z" android:fillColor="#ffffff" android:strokeColor="#15493d" android:strokeWidth="1" />
+    </group>
+    <group android:rotation="120" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M54 54C42 40 43 29 54 24C65 29 66 40 54 54Z" android:fillColor="#ffffff" android:strokeColor="#15493d" android:strokeWidth="1" />
+    </group>
+    <group android:rotation="180" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M54 54C42 40 43 29 54 24C65 29 66 40 54 54Z" android:fillColor="#ffffff" android:strokeColor="#15493d" android:strokeWidth="1" />
+    </group>
+    <group android:rotation="240" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M54 54C42 40 43 29 54 24C65 29 66 40 54 54Z" android:fillColor="#ffffff" android:strokeColor="#15493d" android:strokeWidth="1" />
+    </group>
+    <group android:rotation="300" android:pivotX="54" android:pivotY="54">
+        <path android:pathData="M54 54C42 40 43 29 54 24C65 29 66 40 54 54Z" android:fillColor="#ffffff" android:strokeColor="#15493d" android:strokeWidth="1" />
+    </group>
+    <path android:pathData="M44 54a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z" android:strokeColor="#000000" android:strokeWidth="2" android:fillColor="#ffffff" />
+</vector>
