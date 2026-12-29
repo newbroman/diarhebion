@@ -23,10 +23,10 @@ sess = ort.InferenceSession(model, providers=["CPUExecutionProvider"])
 print("speakers", cfg.get("speaker_id_map"), "inference", cfg.get("inference"))
 
 
-def say(text, sid, length):
+def say(text, sid, length, sway):
     ids = np.array([g2p.text_to_ids(text)], dtype=np.int64)
     feed = {"input": ids, "input_lengths": np.array([ids.shape[1]], dtype=np.int64),
-            "scales": np.array([0.667, length, 0.4], dtype=np.float32), "sid": np.array([sid], dtype=np.int64)}
+            "scales": np.array([0.667, length, sway], dtype=np.float32), "sid": np.array([sid], dtype=np.int64)}
     a = sess.run(None, feed)[0].squeeze()
     return a / max(1e-4, np.abs(a).max()) * 0.9
 
@@ -50,8 +50,11 @@ for sid in range(cfg["num_speakers"]):
     d.mkdir(parents=True, exist_ok=True)
     rows = []
     for n, p in enumerate(lines, 1):
-        for tag, length in (("", 1.05), ("s", 1.9)):
-            a = say(p["cy"], sid, length)
+        # The voice varies its timing by chance. The slow take has no such sway, and a normal take that comes out
+        # long is done again, so slow is always clearly slower.
+        slow = say(p["cy"], sid, 1.8, 0.0)
+        normal = min((say(p["cy"], sid, 1.05, 0.3) for _ in range(3)), key=lambda a: abs(len(slow) / len(a) - 1.7))
+        for tag, a in (("", normal), ("s", slow)):
             pad = np.zeros(int(rate * 0.12))
             pcm = (np.concatenate([pad, a, pad]) * 32767).astype("<i2")
             wav = d / "x.wav"
