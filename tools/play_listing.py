@@ -14,7 +14,7 @@ Reads the service-account key from PLAY_KEY. Usage: play_listing.py [package] [l
 """
 import json, os, sys
 
-PKG = sys.argv[1] if len(sys.argv) > 1 else "uk.newbroman.polski"
+PKG = sys.argv[1] if len(sys.argv) > 1 else "uk.newbroman.diarhebion"
 PATH = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), "..", "store", "listing.json")
 LIMITS = {"title": 30, "short": 80, "full": 4000}
 
