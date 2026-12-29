@@ -1,0 +1,39 @@
+# One-off: do the three release secrets work? Prints yes or no only, publishes nothing. Not for main.
+name: Key check
+on:
+  push:
+    branches: [claude/key-check]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Upload key opens
+        if: always()
+        env:
+          KS_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.UPLOAD_KEYSTORE_PASS }}
+        run: |
+          [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] || { echo "::error::a keystore secret is missing"; exit 1; }
+          umask 077; f="$RUNNER_TEMP/k"; printf '%s' "$KS_B64" | base64 -d > "$f"
+          echo x > x.txt; jar cf "$RUNNER_TEMP/t.jar" x.txt
+          jarsigner -keystore "$f" -storepass:env KS_PASS "$RUNNER_TEMP/t.jar" upload >/dev/null 2>&1 && echo "upload key signs: yes" || { echo "::error::the upload key does not open or sign"; rm -f "$f"; exit 1; }
+          rm -f "$f"
+      - name: Play key signs in
+        if: always()
+        env:
+          PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          [ -n "$PLAY_KEY" ] || { echo "::error::PLAY_SERVICE_ACCOUNT_JSON is missing"; exit 1; }
+          pip install -q google-auth requests
+          python3 - <<'P'
+          import os, json, sys
+          try:
+              from google.oauth2 import service_account
+              from google.auth.transport.requests import Request
+              c = service_account.Credentials.from_service_account_info(json.loads(os.environ["PLAY_KEY"]), scopes=["https://www.googleapis.com/auth/androidpublisher"])
+              c.refresh(Request()); print("play key signs in: yes" if c.token else "no")
+          except Exception as e:
+              print("::error::the Play key failed:", type(e).__name__); sys.exit(1)
+          P
