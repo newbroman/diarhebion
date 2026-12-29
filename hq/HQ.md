@@ -18,10 +18,13 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 
 ## Rights
 - Proverbs: traditional. Translations, notes and sound guides: from Martin's June app.
-- Old voice, dropped: rhasspy/piper-voices `cy_GB-bu_tts-medium`. Its card says it was made from the "lessac" voice, whose
-  licence allows research only (https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html).
+- Old voice, dropped: rhasspy/piper-voices `cy_GB-bu_tts-medium` as it was in June 2026. That version's card (April 2025) says
+  it was made from the "lessac" voice, whose licence allows research only
+  (https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html). On 17 Dec 2026 Piper retrained the voice
+  from `hifi_tts_92` (Hi-Fi TTS, CC BY 4.0), so today's version does not have that problem but needs a credit.
   The June app also carried espeak-ng, which is GPL. The two June APKs are still public on the release v1.0.
-- New voice: Bangor University, `cy_en_GB-bu_tts-bangor-cc0-medium`, CC0, made from the public-domain LJSpeech voice
+- New voice: Bangor University, `cy_en_GB-bu_tts-bangor-cc0-medium`, CC0, warm-started from Piper's
+  `en_US-ljspeech-medium` (its card: trained from scratch on LJ Speech, public domain; both cards read 29 Dec 2026)
   (https://huggingface.co/techiaith/cy_en_GB-bu_tts). Only finished recordings are in the app. Three voices exist (0, 1, 2);
   the app has voice 0.
 - Fonts: SIL Open Font License, text in `assets/fonts/OFL.txt`.
@@ -45,3 +48,6 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - On a real phone: everything, above all the sound, the back button and the bars.
 - The Welsh, the sound guides and the voice's pronunciation, by a Welsh speaker. The Polish pages, by a Polish speaker.
 - A screen reader.
+
+## Voice samples
+Three proverbs and one slow reading per voice: branch `claude/voice-output`, folder `samples/`.
