@@ -15,7 +15,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
   one-off levels, £1.99, £4.99 and £9.99, that unlock nothing. 14 languages as in the shared baseline.
 - 29 Dec 2026: the icon and the screenshots for the store are Claude's job.
 - 29 Dec 2026, on a card: merge 1.1, send it to Internal testing, upload the store texts and pictures, create the three levels.
-- 29 Dec 2026: the support section goes underneath the thanks in Help (1.1.1).
+- 29 Dec 2026: the support section goes at the end of Help, just above the version number, and looks like the rest of the page (1.1.1).
 
 ## Where it came from
 - June 2026: two test APKs (GitHub release v1.0), one in English and one in Polish, `com.example.diarhebion`, debug-signed.

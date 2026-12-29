@@ -69,6 +69,8 @@ html:lang(ja) .lit,html:lang(zh) .lit,html:lang(ja) .subtitle,html:lang(zh) .sub
 #help p{margin:.4rem 0}
 #help a{color:var(--brand-text)}
 #help select{min-height:3rem;padding:.3rem .7rem;border:2px solid var(--line);border-radius:12px;background:var(--card);max-width:100%}
+#help #feedback{margin-top:1.2rem}
+#feedback .btn,#support-levels .btn{width:100%}
 .said{font-weight:600}
 .said:empty{display:none}
 .version{text-align:center;color:var(--soft);margin-top:2rem!important}
@@ -144,13 +146,13 @@ html:lang(ja) .lit,html:lang(zh) .lit,html:lang(ja) .subtitle,html:lang(zh) .sub
     <h2 data-t="language"></h2>
     <select id="lang"><option value="bg" lang="bg">Български</option><option value="cy" lang="cy">Cymraeg</option><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="nb" lang="nb">Norsk bokmål</option><option value="nn" lang="nn">Norsk nynorsk</option><option value="pl" lang="pl">Polski</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="vi" lang="vi">Tiếng Việt</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select>
     <div id="help-text"></div>
+    <p id="feedback" hidden><button class="btn go" id="feedback-btn" data-t="feedback"></button></p>
     <section id="support" hidden>
       <h2 data-t="supportTitle"></h2>
       <p id="support-text" data-t="supportText"></p>
       <p id="support-said" class="said" role="status"></p>
       <div class="row" id="support-levels"></div>
     </section>
-    <p id="feedback" hidden><button class="btn go" id="feedback-btn" data-t="feedback"></button></p>
     <p class="version" id="version"></p>
   </main>
 </div>
