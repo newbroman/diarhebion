@@ -25,6 +25,12 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
 
+    private val support by lazy {
+        Support(this, installedFromPlay()) { state ->
+            webView.evaluateJavascript("window.__support && window.__support($state)", null)
+        }
+    }
+
     private val assetLoader by lazy {
         WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -67,9 +73,15 @@ class MainActivity : AppCompatActivity() {
             displayZoomControls = false
         }
         webView.addJavascriptInterface(AppBridge(), "AndroidApp")
+        webView.addJavascriptInterface(SupportBridge(), "AndroidSupport")
         webView.webViewClient = object : WebViewClient() {
-            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-                assetLoader.shouldInterceptRequest(request.url)
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                // The internet permission is there only for Google Play's payment library. The page gets its own files
+                // and nothing else, so it still cannot use the internet.
+                val own = assetLoader.shouldInterceptRequest(request.url)
+                if (own != null || request.url.scheme !in listOf("http", "https")) return own
+                return WebResourceResponse("text/plain", "utf-8", 403, "Blocked", emptyMap(), null)
+            }
 
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 if (request.url.host == "appassets.androidplatform.net") return false
@@ -88,6 +100,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        support.close()
         webView.destroy()
         super.onDestroy()
     }
@@ -114,7 +127,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
-        fun openStorePage() {
+        fun openStorePage(ifItFails: String) {
             runOnUiThread {
                 try {
                     startActivity(
@@ -122,9 +135,17 @@ class MainActivity : AppCompatActivity() {
                             .setPackage("com.android.vending")
                     )
                 } catch (e: Exception) {
-                    Toast.makeText(this@MainActivity, R.string.no_play, Toast.LENGTH_LONG).show()
+                    Toast.makeText(this@MainActivity, ifItFails, Toast.LENGTH_LONG).show()
                 }
             }
         }
+    }
+
+    inner class SupportBridge {
+        @JavascriptInterface
+        fun refresh() { runOnUiThread { support.refresh() } }
+
+        @JavascriptInterface
+        fun buy(id: String) { runOnUiThread { support.buy(id) } }
     }
 }

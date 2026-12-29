@@ -1,74 +1,44 @@
 // The whole app. Runs on old web views too (Chrome 74, ES2019).
 const PRIVACY = 'https://newbroman.github.io/diarhebion/privacy.html';
-const TEXT = {
-  en: {
-    subtitle: 'Learn and play with Welsh proverbs',
-    tabLearn: 'Learn', tabCards: 'Cards', tabQuiz: 'Quiz', tabOrder: 'Order',
-    hear: 'Listen', slow: 'Slowly', back: 'Back', next: 'Next', helpName: 'Help and settings',
-    literally: 'Word for word: ', means: 'What it means: ', sayIt: 'Say it like: ',
-    sounds: 'Welsh has sounds English does not. “Ll” is a breathy “hl”, “dd” is the “th” in “this”, and “ch” is as in “loch”.',
-    flipTip: 'Tap the card to turn it over.', again: 'Show again', knew: 'I knew it', front: 'English', dirTo: 'English first', dirFrom: 'Welsh first',
-    done: 'You have been through all the cards. Tap one of the buttons to shuffle them.',
-    which: 'Which Welsh proverb means this?', score: n => 'Score ' + n, right: 'Right!', wrong: 'Not this time. The right one is green.',
-    playAgain: 'Play again', of: (a, b) => a + ' of ' + b,
-    marks: ['Keep going. It comes with practice.', 'Da iawn! Well done.', 'Gwych! Excellent.'],
-    clear: 'Clear', check: 'Check', another: 'Another proverb', orderTip: 'Tap the words in the right order. Tap a word again to take it back.',
-    orderRight: 'Right!', orderMore: 'Use all the words first.', orderWrong: 'Not quite. Try again.',
-    noSound: 'The sound could not be played.', close: 'Back to the proverbs', language: 'Language', feedback: 'Rate or comment on Google Play', version: 'Version ',
-    help: `<h2>How it works</h2>
-<p><b>Learn</b> goes through 63 proverbs: the Welsh, how to say it, what it says word for word and what it means.</p>
-<p><b>Cards</b> lets you test yourself. “Show again” puts the card back in the pack.</p>
-<p><b>Quiz</b> gives you a meaning and four proverbs. <b>Order</b> gives you the words of a proverb to put in order.</p>
-<h2>About</h2>
-<p>The proverbs are traditional. The translations and sound guides are a learner's help, not a scholarly edition. The Welsh is a computer voice, so a Welsh speaker may say some things differently.</p>
-<p>The app works without the internet. It has no accounts, no adverts and no tracking.</p>
-<p><a href="${PRIVACY}">Privacy policy</a></p>
-<h2>Thanks</h2>
-<p>The Welsh voice was made by the Language Technologies Unit at Bangor University and placed in the public domain. The app is not connected with the university.</p>
-<p>Typefaces: Fraunces and Newsreader, under the SIL Open Font License.</p>
-<p>Made by Martin Hollingham, Hollingham Apps.</p>`,
-  },
-  pl: {
-    subtitle: 'Poznaj walijskie przysłowia i baw się nimi',
-    tabLearn: 'Nauka', tabCards: 'Fiszki', tabQuiz: 'Quiz', tabOrder: 'Układanka',
-    hear: 'Posłuchaj', slow: 'Powoli', back: 'Wstecz', next: 'Dalej', helpName: 'Pomoc i ustawienia',
-    literally: 'Dosłownie: ', means: 'Co znaczy: ', sayIt: 'Wymowa (zapis angielski): ',
-    sounds: 'Walijski ma dźwięki, których nie ma w polskim. „Ll” to bezdźwięczne, „dmuchane” l, „dd” brzmi jak „th” w angielskim „this”, a „ch” jak w słowie „chleb”.',
-    flipTip: 'Dotknij karty, aby ją odwrócić.', again: 'Powtórz', knew: 'Umiem to', front: 'Polski', dirTo: 'Najpierw polski', dirFrom: 'Najpierw walijski',
-    done: 'To już wszystkie karty. Dotknij jednego z przycisków, aby je przetasować.',
-    which: 'Które walijskie przysłowie to znaczy?', score: n => 'Wynik: ' + n, right: 'Dobrze!', wrong: 'Tym razem nie. Właściwe jest zielone.',
-    playAgain: 'Zagraj jeszcze raz', of: (a, b) => a + ' z ' + b,
-    marks: ['Próbuj dalej. Trening czyni mistrza.', 'Da iawn! Dobra robota.', 'Gwych! Świetnie.'],
-    clear: 'Wyczyść', check: 'Sprawdź', another: 'Następne przysłowie', orderTip: 'Dotykaj słów we właściwej kolejności. Dotknij słowa jeszcze raz, aby je cofnąć.',
-    orderRight: 'Dobrze!', orderMore: 'Najpierw użyj wszystkich słów.', orderWrong: 'Niezupełnie. Spróbuj jeszcze raz.',
-    noSound: 'Nie udało się odtworzyć dźwięku.', close: 'Wróć do przysłów', language: 'Język', feedback: 'Oceń lub skomentuj w Google Play', version: 'Wersja ',
-    help: `<h2>Jak to działa</h2>
-<p><b>Nauka</b> prowadzi przez 63 przysłowia: tekst walijski, wymowa, znaczenie słowo w słowo i sens.</p>
-<p><b>Fiszki</b> pozwalają się sprawdzić. „Powtórz” wkłada kartę z powrotem do talii.</p>
-<p><b>Quiz</b> podaje znaczenie i cztery przysłowia. <b>Układanka</b> podaje słowa przysłowia do ułożenia w kolejności.</p>
-<h2>O aplikacji</h2>
-<p>Przysłowia są tradycyjne. Tłumaczenia i zapis wymowy mają pomagać w nauce i nie są opracowaniem naukowym. Walijski głos jest komputerowy, więc Walijczyk może powiedzieć coś inaczej.</p>
-<p>Aplikacja działa bez internetu. Nie ma kont, reklam ani śledzenia.</p>
-<p><a href="${PRIVACY}">Polityka prywatności (po angielsku)</a></p>
-<h2>Podziękowania</h2>
-<p>Walijski głos stworzył zespół Language Technologies Unit na Uniwersytecie w Bangor i udostępnił go w domenie publicznej. Aplikacja nie jest związana z uczelnią.</p>
-<p>Kroje pisma: Fraunces i Newsreader, na licencji SIL Open Font License.</p>
-<p>Autor: Martin Hollingham, Hollingham Apps.</p>`,
-  },
-};
+const TERMS = 'https://newbroman.github.io/diarhebion/terms.html';
 
 const $ = id => document.getElementById(id);
 const APP = window.AndroidApp;
+const fromPlay = !!APP && APP.fromPlay();
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* not kept */ } } };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const all = () => PROVERBS.map((_, i) => i);
-const quote = s => lang === 'pl' ? '„' + s + '”' : '“' + s + '”';
+const fill = (line, o) => line.replace(/\{(\w+)\}/g, (m, k) => k in o ? o[k] : m);
+const quote = s => fill(L.ui.quote, { s });
+const outOf = (a, b) => fill(L.ui.of, { a, b });
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
-let lang = store.get('lang') || (navigator.language || 'en').slice(0, 2);
-if (!TEXT[lang]) lang = 'en';
-const T = () => TEXT[lang];
-const tr = i => PROVERBS[i][lang];
+/* Languages: lang/<code>.json holds the texts of the page and of the proverbs, in the order of proverbs.js */
+const LANGS = Array.from($('lang').options).map(o => o.value);
+function phoneLang() {
+  for (const tag of navigator.languages || [navigator.language || 'en']) {
+    const two = tag.toLowerCase().split('-')[0];
+    const code = { zh: 'zh-Hans', pt: 'pt-BR', no: 'nb' }[two] || two;
+    if (LANGS.includes(code)) return code;
+  }
+  return 'en';
+}
+let lang = store.get('lang'), L = null;
+if (!LANGS.includes(lang)) lang = phoneLang();
+async function load(code) {
+  const file = await fetch('lang/' + code + '.json');
+  if (!file.ok) throw new Error(file.status);
+  return file.json();
+}
+async function setLang(code) {
+  lang = code;
+  let got;
+  try { got = await load(code); } catch (e) { if (code === 'en') throw e; return setLang('en'); }
+  if (lang !== code) return; // another one was chosen meanwhile
+  L = got; draw();
+}
+const T = () => L.ui;
+const tr = i => L.proverbs[i];
 
 /* Sound: recorded files, decoded in the page */
 let audio = null, playing = null, wanted = 0;
@@ -97,7 +67,7 @@ function drawLearn() {
   $('l-cy').textContent = p.cy; $('l-say').textContent = T().sayIt + p.say;
   $('l-tr').textContent = quote(t.t); $('l-lit').textContent = T().literally + t.lit;
   $('l-mean').textContent = T().means + t.mean;
-  $('l-count').textContent = T().of(at + 1, PROVERBS.length);
+  $('l-count').textContent = outOf(at + 1, PROVERBS.length);
 }
 function step(d) { at = (at + d + PROVERBS.length) % PROVERBS.length; store.set('at', at); wanted++; hush(); drawLearn(); }
 
@@ -106,7 +76,7 @@ let pack = shuffle(all()), turned = false, welshFirst = false;
 function drawCard() {
   const c = $('c-card'), over = !pack.length;
   c.textContent = '';
-  $('c-count').textContent = over ? '' : lang === 'pl' ? 'Zostało: ' + pack.length : pack.length + ' left';
+  $('c-count').textContent = over ? '' : fill(T().left, { n: pack.length });
   $('c-dir').textContent = welshFirst ? T().dirFrom : T().dirTo;
   $('c-hear').disabled = over;
   if (over) { c.append(el('span', 'tr', T().done)); return; }
@@ -135,11 +105,11 @@ function drawQuiz() {
   const over = quiz.n >= ROUND;
   $('q-play').hidden = over; $('q-end').hidden = !over;
   if (over) {
-    $('q-final').textContent = T().of(quiz.right, ROUND);
+    $('q-final').textContent = outOf(quiz.right, ROUND);
     $('q-msg').textContent = T().marks[quiz.right >= 9 ? 2 : quiz.right >= 5 ? 1 : 0]; return;
   }
   const i = quiz.asks[quiz.n], done = quiz.picked !== null;
-  $('q-count').textContent = T().of(quiz.n + 1, ROUND); $('q-score').textContent = T().score(quiz.right);
+  $('q-count').textContent = outOf(quiz.n + 1, ROUND); $('q-score').textContent = fill(T().score, { n: quiz.right });
   $('q-ask').textContent = quote(tr(i).t);
   $('q-note').textContent = done ? (quiz.picked === i ? T().right : T().wrong) : '';
   $('q-next').hidden = !done;
@@ -186,7 +156,22 @@ function open(name) {
 }
 function help(show) {
   if (show === !$('help').hidden) return;
-  $('help').hidden = !show; $('play').hidden = show; $('help-open').hidden = show; wanted++; hush(); scrollTo(0, 0);
+  $('help').hidden = !show; $('play').hidden = show; if (show && fromPlay && window.AndroidSupport) AndroidSupport.refresh(); $('help-open').hidden = show; wanted++; hush(); scrollTo(0, 0);
+}
+/* Supporter payments: only in a copy from Google Play, once Play has sent the levels. They unlock nothing. */
+const LEVELS = ['supporter_small', 'supporter_medium', 'supporter_large'];
+let support = { levels: [], said: '' };
+window.__support = state => { support = state; if (L) drawSupport(); };
+function drawSupport() {
+  const said = { thanks: T().supportThanks, pending: T().supportPending, failed: T().supportFailed }[support.said] || '';
+  $('support').hidden = !support.levels.length && !said;
+  $('support-text').hidden = !support.levels.length;
+  $('support-said').textContent = said;
+  $('support-levels').textContent = '';
+  support.levels.forEach(l => {
+    const b = el('button', 'btn', (T().levels[LEVELS.indexOf(l.id)] || l.name) + ' · ' + l.price);
+    b.onclick = () => AndroidSupport.buy(l.id); $('support-levels').append(b);
+  });
 }
 // The phone's back button closes Help first (MainActivity asks)
 window.__back = () => { if ($('help').hidden) return false; help(false); return true; };
@@ -194,15 +179,16 @@ function draw() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T()[e.dataset.t]; });
   $('help-open').setAttribute('aria-label', T().helpName); $('lang').value = lang; $('lang').setAttribute('aria-label', T().language);
-  $('help-text').innerHTML = T().help;
+  $('help-text').innerHTML = fill(T().help, { privacy: PRIVACY, terms: TERMS });
   $('version').textContent = APP ? T().version + APP.version() : '';
-  $('feedback').hidden = !(APP && APP.fromPlay());
-  drawLearn(); drawCard(); if (quiz) drawQuiz(); if (puzzle) drawOrder();
+  $('ver').textContent = APP ? APP.version().split(' ')[0] : '';
+  $('feedback').hidden = !fromPlay;
+  drawLearn(); drawCard(); if (quiz) drawQuiz(); if (puzzle) drawOrder(); drawSupport();
 }
 document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => open(b.dataset.tab); });
 $('help-open').onclick = () => help(true); $('help-close').onclick = () => help(false);
-$('lang').onchange = e => { lang = e.target.value; store.set('lang', lang); draw(); };
-$('feedback-btn').onclick = () => APP.openStorePage();
+$('lang').onchange = e => { store.set('lang', e.target.value); setLang(e.target.value); };
+$('feedback-btn').onclick = () => APP.openStorePage(T().noPlay);
 $('l-hear').onclick = () => hear(at); $('l-slow').onclick = () => hear(at, true);
 $('l-back').onclick = () => step(-1); $('l-next').onclick = () => step(1);
 $('c-card').onclick = () => { if (pack.length) { turned = !turned; drawCard(); } };
@@ -212,4 +198,4 @@ $('c-again').onclick = () => rate(false); $('c-knew').onclick = () => rate(true)
 $('q-next').onclick = () => { quiz.n++; if (quiz.n < ROUND) ask(); else drawQuiz(); scrollTo(0, 0); };
 $('q-new').onclick = newQuiz;
 $('o-clear').onclick = () => { puzzle.put = []; drawOrder(); }; $('o-check').onclick = checkOrder; $('o-next').onclick = newOrder;
-draw(); open('learn');
+setLang(lang).then(() => open('learn'));

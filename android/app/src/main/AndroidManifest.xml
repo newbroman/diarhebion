@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No permissions at all: everything the app shows and plays is inside it. -->
+    <!-- None of its own: everything the app shows and plays is inside it. Google Play's payment library adds the
+         internet, network state and billing permissions, for the supporter payments. -->
 
     <application
         android:allowBackup="true"

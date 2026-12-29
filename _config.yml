@@ -1,2 +1,2 @@
-# GitHub Pages shows only the README and the privacy page.
+# GitHub Pages shows only the README, the privacy page and the terms.
 exclude: [hq, store, tools, android, CLAUDE.md]
