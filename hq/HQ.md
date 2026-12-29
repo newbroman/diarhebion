@@ -5,8 +5,8 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 ## State
 - On Google Play as "Diarhebion: Welsh Proverbs", `uk.newbroman.diarhebion`, since 29 Dec 2026. Not public.
 - 1.0 (code 1), English and Polish, no payments: merged (PR 1) and sent to Internal testing 29 Dec 2026.
-- 1.1 (code 2), branch `claude/supporter-and-languages`: 14 languages, supporter payments, version number beside the name,
-  store pictures. Waits for Martin's yes to merge and send.
+- 1.1 (code 2): merged (PR 2) and on Internal testing 29 Dec 2026: 14 languages, supporter payments, version number beside the
+  name. The three supporter products are active on Play (174 countries); store texts (12 languages) and pictures are uploaded.
 
 ## Martin's decisions
 - 29 Dec 2026: add the app to Google Play through Internal testing.
@@ -14,6 +14,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 29 Dec 2026: the app needs a supporter page, a version number and, if possible, several languages. Built as in Polski: three
   one-off levels, £1.99, £4.99 and £9.99, that unlock nothing. 14 languages as in the shared baseline.
 - 29 Dec 2026: the icon and the screenshots for the store are Claude's job.
+- 29 Dec 2026, on a card: merge 1.1, send it to Internal testing, upload the store texts and pictures, create the three levels.
 
 ## Where it came from
 - June 2026: two test APKs (GitHub release v1.0), one in English and one in Polish, `com.example.diarhebion`, debug-signed.
@@ -54,10 +55,9 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 
 Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete draft apps" for this app: remove it once public.
 
-## After 1.1 is on Internal testing
-1. Actions > Supporter products, unticked to see the prices, then ticked to create them (Martin's yes).
-2. The content rating must say Yes to digital purchases.
-3. Actions > Store listing uploads the texts (12 Play languages; Play has no Welsh or Nynorsk listing) and pictures.
+## Before it goes public (a separate yes)
+- Play's app-content forms; the content rating must say Yes to digital purchases.
+- Martin's try on a phone, with a test payment.
 
 ## Not tested
 - On a real phone: everything, above all the sound, the back button and the bars.
