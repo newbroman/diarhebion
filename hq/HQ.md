@@ -3,11 +3,17 @@
 The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its lead, the project thread "Lead Diarhebion".
 
 ## State
-- Not on Google Play yet. Play id proposed: `uk.newbroman.diarhebion` (permanent once used). Version 1.0 (code 1).
-- All the work is on the branch `claude/play-internal-testing`.
+- On Google Play as "Diarhebion: Welsh Proverbs", `uk.newbroman.diarhebion`, since 29 Dec 2026. Not public.
+- 1.0 (code 1), English and Polish, no payments: merged (PR 1) and sent to Internal testing 29 Dec 2026.
+- 1.1 (code 2), branch `claude/supporter-and-languages`: 14 languages, supporter payments, version number beside the name,
+  store pictures. Waits for Martin's yes to merge and send.
 
 ## Martin's decisions
 - 29 Dec 2026: add the app to Google Play through Internal testing.
+- 29 Dec 2026, on a card: merge 1.0, create the app in Google Play and send it to Internal testing.
+- 29 Dec 2026: the app needs a supporter page, a version number and, if possible, several languages. Built as in Polski: three
+  one-off levels, £1.99, £4.99 and £9.99, that unlock nothing. 14 languages as in the shared baseline.
+- 29 Dec 2026: the icon and the screenshots for the store are Claude's job.
 
 ## Where it came from
 - June 2026: two test APKs (GitHub release v1.0), one in English and one in Polish, `com.example.diarhebion`, debug-signed.
@@ -36,8 +42,8 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 |---|---|
 | Feedback button, Help with version at the bottom, privacy link, bars, dark theme, target 36, minify, no tracking | done |
 | Release from GitHub | `release.yml` and `listing.yml` copied from Polska; need three secrets |
-| Supporter payments | not in 1.0 (Polski did the same); would add the internet permission |
-| 14 languages | English and Polish only |
+| Supporter payments | in 1.1, copied from Polska. Its library adds the internet, network state and billing permissions |
+| 14 languages | in 1.1, translated by Claude from the English; checked by nobody else |
 
 ## To release to Internal testing
 1. Martin makes the upload key and keeps it in `~/keys/diarhebion/`, then sets the repository secrets `UPLOAD_KEYSTORE_B64`,
@@ -46,9 +52,18 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 3. Tick the shared internal tester list.
 4. Merge, then Actions > Release: kind release, track internal, status draft for the first upload.
 
+Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete draft apps" for this app: remove it once public.
+
+## After 1.1 is on Internal testing
+1. Actions > Supporter products, unticked to see the prices, then ticked to create them (Martin's yes).
+2. The content rating must say Yes to digital purchases.
+3. Actions > Store listing uploads the texts (12 Play languages; Play has no Welsh or Nynorsk listing) and pictures.
+
 ## Not tested
 - On a real phone: everything, above all the sound, the back button and the bars.
-- The Welsh, the sound guides and the voice's pronunciation, by a Welsh speaker. The Polish pages, by a Polish speaker.
+- The Welsh, the sound guides and the voice's pronunciation, by a Welsh speaker. The other 13 languages, by anyone who speaks them.
+- Where a language has its own proverb with the same sense, that one is given as the meaning; the word-for-word line stays literal.
+- A payment.
 - A screen reader.
 
 ## Voice samples
