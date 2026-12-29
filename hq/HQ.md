@@ -23,6 +23,8 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
   (https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html). On 17 Dec 2026 Piper retrained the voice
   from `hifi_tts_92` (Hi-Fi TTS, CC BY 4.0), so today's version does not have that problem but needs a credit.
   The June app also carried espeak-ng, which is GPL. The two June APKs are still public on the release v1.0.
+- Both voices come from the same source, Bangor University's own Welsh recordings (`techiaith/bu-tts-cy-en`, now marked CC0),
+  as Martin remembered. Only the older Piper version added the "lessac" base.
 - New voice: Bangor University, `cy_en_GB-bu_tts-bangor-cc0-medium`, CC0, warm-started from Piper's
   `en_US-ljspeech-medium` (its card: trained from scratch on LJ Speech, public domain; both cards read 29 Dec 2026)
   (https://huggingface.co/techiaith/cy_en_GB-bu_tts). Only finished recordings are in the app. Three voices exist (0, 1, 2);
