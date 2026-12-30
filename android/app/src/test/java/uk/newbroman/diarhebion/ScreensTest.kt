@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.widget.TextView
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -74,10 +75,12 @@ class ScreensTest(private val lang: String, private val screen: String, private 
                 }
             }
         }
-        rule.onRoot().captureRoboImage("build/shots/$lang-${screen.substringBefore('-')}${if ("night" in screen) "-dark" else ""}-$name.png")
+        rule.onRoot().captureRoboImage("build/shots/$lang-${screen.substringBefore('-')}${if ("-night" in screen) "-dark" else ""}-$name.png")
     }
 
-    private fun tap(text: String) = rule.onAllNodes(hasText(text) and hasClickAction()).onFirst().performScrollTo().performClick()
+    private fun tap(text: String) = press(rule.onAllNodes(hasText(text) and hasClickAction()).onFirst())
+    /** What is not in the part that scrolls is in sight already. */
+    private fun press(node: SemanticsNodeInteraction) { try { node.performScrollTo() } catch (e: AssertionError) { }; node.performClick() }
 
     @Test fun everyScreen() {
         val model = AppModel(app).also { it.sound = sound }
@@ -123,7 +126,7 @@ class ScreensTest(private val lang: String, private val screen: String, private 
         rule.runOnIdle { for (k in 3 until model.order.words.size) model.put(k); model.check() }; look("14-order-tried")
         tap(t["showAnswer"]); look("15-order-shown")
 
-        rule.onNodeWithContentDescription(t["helpName"]).performScrollTo().performClick(); look("16-help")
+        press(rule.onNodeWithContentDescription(t["helpName"])); look("16-help")
         tap("${t.list("levels")[1]} · £4.99"); assertEquals("supporter_medium", bought); look("17-help-end")
         rule.runOnIdle { model.say("noMic") }; look("18-toast")
         rule.runOnIdle { model.show(Page.PLAY) }

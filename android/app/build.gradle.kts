@@ -43,6 +43,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
     implementation("com.android.billingclient:billing:8.3.0") // the supporter payments
+    constraints { implementation("androidx.fragment:fragment:1.8.5") { because("billing asks for 1.1.0, which Play calls outdated") } }
 
     testImplementation(platform("androidx.compose:compose-bom:2024.12.01"))
     testImplementation("androidx.compose.ui:ui-test-junit4")
