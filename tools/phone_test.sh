@@ -15,7 +15,9 @@ has "1 of 63"; for i in 1 2 3; do tap Next; done; has "4 of 63"; shot 0-old; sle
 adb shell am force-stop $P; adb logcat -c
 adb install -r "$NEW" && adb shell am start -W -n $P/.MainActivity; sleep 6
 has "4 of 63" || { adb shell dumpsys activity exit-info $P | head -40; adb logcat -d -b all | grep -vE "nativeloader|dex2oat|CompatibilityChangeReporter" | grep -n -m1 -A400 "Displayed $P\|START u0.*$P" | grep -m1 -B250 "WIN DEATH" | cut -c1-230; adb logcat -d -b crash | head -60; }; shot 1-new
-tap Listen; sleep 3; tap Slowly; sleep 1; adb shell dumpsys audio | grep -A3 "players:" | head -8
+uid=$(adb shell dumpsys package $P | grep -oE -m1 '(appId|userId)=[0-9]+' | cut -d= -f2)
+for s in Listen Slowly; do tap $s; heard=no; for _ in 1 2 3; do adb shell dumpsys audio | grep "u/pid:$uid/" | grep -q state:started && heard=yes; done
+  echo "$s plays: $heard"; [ $heard = yes ] || { bad=1; adb shell dumpsys audio | grep "u/pid:$uid/" | cut -c1-200; }; sleep 4; done
 adb shell pm grant $P android.permission.RECORD_AUDIO; tap "Record yourself"; shot 2-recording; has "Recording. Say the proverb"
 sleep 2; tap "■  Stop"; sleep 1; shot 3-recorded; screen | grep -oE 'No voice was heard|Compare' | head -1
 for s in "All proverbs:Search" "Back to the proverbs:Next"; do tap "${s%%:*}"; has "${s##*:}"; done

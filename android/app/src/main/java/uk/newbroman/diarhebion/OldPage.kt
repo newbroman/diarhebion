@@ -19,12 +19,13 @@ import java.io.File
  * This fetches them once, after an update. The web view is given an empty page and cannot reach anything.
  */
 object OldPage {
-    @SuppressLint("SetJavaScriptEnabled")
+    @SuppressLint("SetJavaScriptEnabled", "ApplySharedPref")
     fun move(activity: Activity, found: (lang: String?, at: Int?) -> Unit) {
         val store = activity.store
         if (store.getBoolean("moved", false)) return
-        val done = { store.edit().putBoolean("moved", true).apply() }
-        if (!File(activity.dataDir, "app_webview").exists()) return done()
+        // Said to be done before it starts, so that a web view that fails cannot fail again at every start
+        store.edit().putBoolean("moved", true).commit()
+        if (!File(activity.dataDir, "app_webview").exists()) return
         try {
             val web = WebView(activity)
             web.settings.javaScriptEnabled = true
@@ -34,7 +35,7 @@ object OldPage {
                     WebResourceResponse("text/html", "utf-8", "<!DOCTYPE html><title>-</title>".byteInputStream())
 
                 // Without this, Android closes the whole app when the web view's own process ends
-                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { done(); return true }
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail) = true
 
                 override fun onPageFinished(view: WebView, url: String) {
                     view.evaluateJavascript("JSON.stringify([localStorage.getItem('lang'),localStorage.getItem('at')])") {
@@ -42,13 +43,12 @@ object OldPage {
                             val kept = JSONArray(JSONTokener(it).nextValue() as String)
                             found(kept.optString(0).takeIf { l -> l in Texts.NAMES }, kept.optString(1).toIntOrNull())
                         } catch (e: Exception) { /* nothing was kept */ }
-                        done()
                         WebStorage.getInstance().deleteAllData()
                         Handler(Looper.getMainLooper()).post(view::destroy)
                     }
                 }
             }
             web.loadUrl("https://appassets.androidplatform.net/assets/diarhebion.html")
-        } catch (e: Exception) { done() } // no web view on this phone
+        } catch (e: Exception) { /* nothing to move */ } // no web view on this phone
     }
 }
