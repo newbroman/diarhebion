@@ -1,0 +1,10 @@
+total 576052
+drwxr-xr-x  2 runner runner      4096 Dec 30 01:06 .
+drwxr-xr-x 11 runner runner      4096 Dec 30 01:06 ..
+-rw-r--r--  1 runner runner     11358 Oct 22 13:51 LICENSE
+-rw-r--r--  1 runner runner      5009 Oct 22 13:53 MODEL_CARD.md
+-rw-r--r--  1 runner runner      7457 Oct 22 13:52 NOTICE
+-rw-r--r--  1 runner runner 131651943 Dec 30 01:06 model.int8.onnx
+-rw-r--r--  1 runner runner 458160793 Oct 21 16:17 model.onnx
+-rw-r--r--  1 runner runner      9206 Oct 21 16:17 tokens.json
+-rw-r--r--  1 runner runner     10146 Oct 21 16:17 tokens.txt

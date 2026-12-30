@@ -1,0 +1,120 @@
+stt_cy_parakeet_tdt_ctc_110m: Welsh speech recognition model for Home Assistant
+Speech-to-Phrase (far-field release), released October 2026.
+
+Copyright 2026 Prifysgol Bangor University
+Developed by the Language Technologies Unit (Uned Technolegau Iaith), Bangor University.
+
+Licensed under the Apache License, Version 2.0 (the "License").
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
+
+NAMES
+This licence grants no permission to use the names "Bangor University", "Prifysgol Bangor",
+"Language Technologies Unit", "Uned Technolegau Iaith", "techiaith", the University's logos,
+or the names of its products or staff, except to describe the origin of the model as this
+NOTICE does.
+
+
+WHAT THIS MODEL IS
+This is a research model, trained on the data and evaluated by the methods described in its
+model card. It is not a certified product and is not a substitute for a qualified translator,
+transcriber, clinician or other professional.
+
+
+AUTOMATIC PROCESSING MAKES MISTAKES
+This model recognises spoken Welsh commands for Home Assistant's Speech-to-Phrase: it picks
+the command, from a fixed list of sentences, that best matches what was said. Its output can
+be wrong while appearing confident. Known failure modes include recognising a command when
+someone said something else that sounds similar (for example a question the list does not
+cover); dropping a word, such as part of a device name; taking an English device or room name
+for a Welsh one; and reduced accuracy with distant microphones, background noise, and accents
+or dialects outside the training data.
+
+The model is used interactively and in real time, so Prifysgol Bangor University advises that
+users are told that what is recognised is automatic and may be wrong. Any transcript kept as a
+record should be checked and corrected by a competent person before it is relied on, used in
+any decision affecting a person, or shared or published. The University asks anyone who builds
+on or redistributes this model to pass this warning on to their own users.
+
+
+NOT FIT FOR
+The model has not been evaluated for, and should not be used in, medical, legal, financial,
+safety-critical or emergency settings, or in any decision affecting a person's rights, health,
+liberty or livelihood, unless a qualified person reviews every output.
+
+
+USE IN WALES: EQUAL TREATMENT OF WELSH AND ENGLISH
+This model was developed to help organisations provide services in Welsh that are as good as
+those they provide in English, not to replace Welsh-language provision. Under section 1 of the
+Welsh Language (Wales) Measure 2011 (2011 nawm 1), Welsh has official status in Wales, and that
+status is given legal effect by, among other things, the treatment of Welsh no less favourably
+than English (s. 1(2)(b)) and by standards of conduct relating to the use of Welsh
+(s. 1(3)(e)). These standards are made and enforced under Part 4 of the Measure. Bodies still
+operating a Welsh language scheme under Part II of the Welsh Language Act 1993 (c. 38) must give
+effect to the principle in section 5 of that Act that, in the conduct of public business and
+the administration of justice in Wales, Welsh and English should be treated on a basis of
+equality. Prifysgol Bangor University asks anyone deploying this model in Wales to consider
+whether the intended use meets those requirements. Offering automated Welsh where English is
+served by people, publishing machine translation into Welsh without the review given to English
+text, or otherwise using this technology to replace rather than support Welsh-language provision
+is contrary to the purpose for which the model was released. Which duties apply depends on the
+body and the regulations or scheme that cover it, and responsibility for compliance rests with
+the body deploying the model. See the Welsh Language Commissioner's regulatory policy statement
+on artificial intelligence and the Welsh language, Technology, Websites and Software: Welsh
+Language Considerations, and the advice document Bilingual drafting, translation and using Welsh
+face to face, all linked from the model card. The legislation is at
+legislation.gov.uk/mwa/2011/1 and legislation.gov.uk/ukpga/1993/38.
+
+
+FURTHER INFORMATION AND ERROR REPORTS
+Training data, evaluation results and known limitations:
+https://huggingface.co/techiaith/stt_cy_parakeet_tdt_ctc_110m
+Report errors or concerns to: techiaith@bangor.ac.uk
+
+
+UPSTREAM MODEL AND DATA
+This model is a modified version of Parakeet TDT-CTC 110M (nvidia/parakeet-tdt_ctc-110m),
+developed by NVIDIA and licensed under the Creative Commons Attribution 4.0 International
+licence (https://creativecommons.org/licenses/by/4.0/).
+Source: https://huggingface.co/nvidia/parakeet-tdt_ctc-110m. It was fine-tuned on Welsh and
+English speech and its CTC branch exported to ONNX; the modifications are described in the
+model card. The original is provided without warranties of any kind; see the licence for the
+disclaimer.
+"NVIDIA" and "NeMo" are trademarks of NVIDIA Corporation. This model is not affiliated with,
+endorsed by or sponsored by NVIDIA.
+
+
+TRAINING DATA ATTRIBUTIONS
+The Apache License applies to the model weights, code and documentation. It does not license
+the data the model was trained on, which is not distributed with the model and remains under
+the terms of its original providers, acknowledged here as those terms require. The model card
+lists every training source with its licence.
+
+Licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/), used as training data only:
+  - FLEURS, Welsh (cy_gb) subset. Google; Conneau et al., "FLEURS: Few-shot Learning
+    Evaluation of Universal Representations of Speech", 2022.
+    https://huggingface.co/datasets/google/fleurs
+  - BUT ReverbDB room impulse responses. Igor Szöke, Ladislav Mošner, Kamil Chalupníček,
+    Brno University of Technology (BUT Speech@FIT). doi:10.1109/JSTSP.2019.2917582
+  - ADREAM apartment binaural room impulse responses. Winter, Wierstorf, Podlubne, Forgue,
+    Manhès, Herrb, Spors, Raake, Danès (2016). doi:10.5281/zenodo.49357
+  - OK5: Spatial Room Impulse Responses from 25 Spaces in our Work Environment. de las Heras,
+    Meyer-Kahlen, Lokki, Arend (2026). doi:10.5281/zenodo.18622201
+  - TU Ilmenau SRIR dataset v1.0. Klein, Surdu, Aretz, Birth, Edelmann, Seitelman, Ziener,
+    Werner, Sporer (2022). doi:10.5281/zenodo.6541444
+  The room impulse responses were modified: one channel taken, resampled to 16 kHz, trimmed,
+  truncated at the noise floor, faded and peak-normalised.
+
+Dedicated to the public domain under CC0 1.0 (no attribution required, acknowledged with
+thanks), each with its datasheet:
+  - Common Voice, Welsh and English (Mozilla). https://commonvoice.mozilla.org/datasets
+  - banc-trawsgrifiadau-bangor, Bangor University.
+    https://huggingface.co/datasets/techiaith/banc-trawsgrifiadau-bangor
+  - corpws-clllc-wlga, Bangor University.
+    https://huggingface.co/datasets/techiaith/corpws-clllc-wlga
+  - bu-tts-cy-en, Bangor University. https://huggingface.co/datasets/techiaith/bu-tts-cy-en
+  - Lleisiau ARFOR, created by Cymen in a project funded by ARFOR with the Language
+    Technologies Unit, Bangor University. https://huggingface.co/datasets/cymen-arfor/lleisiau-arfor
+  - enwaucymraeg, recorded by 26 volunteers and published by wanasash.
+    https://huggingface.co/datasets/wanasash/enwaucymraeg
