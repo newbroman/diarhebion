@@ -8,10 +8,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -39,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -67,6 +70,14 @@ private fun Buttons(modifier: Modifier = Modifier, content: @Composable () -> Un
     modifier.fillMaxWidth(), Arrangement.spacedBy(gap), Arrangement.spacedBy(gap)
 ) { content() }
 
+/** Two buttons of the same width, side by side; with very large text one below the other. */
+@Composable
+private fun Two(first: @Composable (Modifier) -> Unit, second: @Composable (Modifier) -> Unit, always: Boolean = false) {
+    if (always || LocalDensity.current.fontScale < 1.5f) Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(gap)) {
+        first(Modifier.weight(1f).fillMaxHeight()); second(Modifier.weight(1f).fillMaxHeight())
+    } else Column(verticalArrangement = Arrangement.spacedBy(gap)) { first(Modifier.fillMaxWidth()); second(Modifier.fillMaxWidth()) }
+}
+
 @Composable
 private fun Star(on: Boolean, change: () -> Unit) {
     val name = texts["favourite"]
@@ -80,10 +91,7 @@ private fun Star(on: Boolean, change: () -> Unit) {
 fun Learn(model: AppModel, phone: Phone) {
     val t = texts; val i = model.at; val p = model.proverbs[i]; val m = t.meanings[i]
     Play(model, phone, {
-        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-            Press(t["back"], { model.step(-1) }, Modifier.weight(1f))
-            Press(t["next"], { model.step(1) }, Modifier.weight(1f), Kind.GO)
-        }
+        Two({ Press(t["back"], { model.step(-1) }, it) }, { Press(t["next"], { model.step(1) }, it, Kind.GO) }, always = true)
     }) {
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Press(t["allProverbs"], { model.show(Page.LIST) }, Modifier.weight(1f, false))
@@ -165,12 +173,13 @@ fun ProverbList(model: AppModel) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Cards(model: AppModel, phone: Phone) = Play(model, phone) {
     model.moves // drawn again after each move
     val t = texts; val i = model.pack.cards.firstOrNull(); val c = inks
-    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+    FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.spacedBy(gap)) {
+        Column(Modifier.padding(end = 12.dp)) {
             if (i != null) Say(t.fill("left", "n" to model.pack.cards.size), style = Type.button)
             Say(t.fill("known", "a" to model.pack.known, "b" to model.proverbs.size), style = Type.small, color = c.soft)
         }
@@ -197,14 +206,10 @@ fun Cards(model: AppModel, phone: Phone) = Play(model, phone) {
         }
     }
     Say(t["flipTip"], Modifier.padding(top = 12.dp), Type.small, c.soft)
-    Row(Modifier.padding(top = 12.dp), Arrangement.spacedBy(gap)) {
-        Press(t["hear"], { model.hear(i) }, Modifier.weight(1f), Kind.SOUND)
-        Press(t["slow"], { model.hear(i, true) }, Modifier.weight(1f))
-    }
-    Row(Modifier.padding(top = gap), Arrangement.spacedBy(gap)) {
-        Press(t["again"], { model.rate(false) }, Modifier.weight(1f))
-        Press(t["knew"], { model.rate(true) }, Modifier.weight(1f), Kind.GO)
-    }
+    Spacer(Modifier.height(12.dp))
+    Two({ Press(t["hear"], { model.hear(i) }, it, Kind.SOUND) }, { Press(t["slow"], { model.hear(i, true) }, it) })
+    Spacer(Modifier.height(gap))
+    Two({ Press(t["again"], { model.rate(false) }, it) }, { Press(t["knew"], { model.rate(true) }, it, Kind.GO) })
 }
 
 @Composable
@@ -280,10 +285,8 @@ fun OrderScreen(model: AppModel, phone: Phone) = Play(model, phone) {
     }
     Spacer(Modifier.height(14.dp))
     if (!o.solved) {
-        Row(Modifier.padding(bottom = gap), Arrangement.spacedBy(gap)) {
-            Press(t["clear"], model::clear, Modifier.weight(1f))
-            Press(t["check"], model::check, Modifier.weight(1f), Kind.GO)
-        }
+        Two({ Press(t["clear"], model::clear, it) }, { Press(t["check"], model::check, it, Kind.GO) })
+        Spacer(Modifier.height(gap))
         if (o.tried) Press(t["showAnswer"], model::showOrder, Modifier.fillMaxWidth().padding(bottom = gap))
     }
     Press(t["another"], model::anotherOrder, Modifier.fillMaxWidth(), if (o.solved) Kind.GO else Kind.PLAIN)
