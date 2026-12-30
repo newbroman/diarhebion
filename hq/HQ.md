@@ -86,7 +86,7 @@ Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete dr
 ## Going public
 - 30 Dec 2026, Martin, after trying it on a phone: "both work well , lets take them through to production" (Diarhebion and Wierszyki).
 - Play Console, seen 30 Dec 2026 21:58 UTC: all 11 App content forms empty, no category, no production release.
-- Proposed answers, for Martin to confirm: https://claude.ai/artifact/HtFLyKudSdFXPjz7iyNcoB
+- Answers, approved by Martin 30 Dec 2026 22:02 UTC ("I approve to Hebion's answers for Google. Let's take it public"): https://claude.ai/artifact/HtFLyKudSdFXPjz7iyNcoB
 
 | Form | Answer |
 |---|---|
