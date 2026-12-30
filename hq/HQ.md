@@ -83,12 +83,28 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 
 Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete draft apps" for this app: remove it once public.
 
-## Before it goes public (a separate yes)
-- Play's app-content forms; the content rating must say Yes to digital purchases.
-- Martin's try on a phone, with a test payment.
+## Going public
+- 30 Dec 2026, Martin, after trying it on a phone: "both work well , lets take them through to production" (Diarhebion and Wierszyki).
+- Play Console, seen 30 Dec 2026 21:58 UTC: all 11 App content forms empty, no category, no production release.
+- Proposed answers, for Martin to confirm: https://claude.ai/artifact/HtFLyKudSdFXPjz7iyNcoB
+
+| Form | Answer |
+|---|---|
+| Privacy policy | https://newbroman.github.io/diarhebion/privacy.html |
+| Ads, Advertising ID, Government | No |
+| Sign-in details | Everything works without signing in |
+| Content rating | "All other app types"; Yes to educational product and to buying digital goods; No to the rest |
+| Target audience | 13 to 15, 16 to 17, 18 and over |
+| Data safety | No data collected or shared: the recording stays in memory on the phone, Google Play takes the payments |
+| Financial features, Health | None |
+| Trader status | As for the other apps; terms https://newbroman.github.io/diarhebion/terms.html |
+
+- Store settings: App, Education, free, all countries.
+- Then promote the build on Internal testing (nothing is rebuilt). Play refuses "completed" on production until the app has been public
+  once, so: status draft, then finish it in the Console and send it for review in Publishing overview (as in Polska's `hq/PLAY.md`).
 
 ## Not tested
-- On a real phone: everything, above all the sound, the back button and the bars.
+- On a real phone: Martin tried it on 30 Dec 2026 ("work well"); which parts was not said.
 - The Welsh, the sound guides and the voice's pronunciation, by a Welsh speaker. The other 13 languages, by anyone who speaks them.
 - Where a language has its own proverb with the same sense, that one is given as the meaning; the word-for-word line stays literal.
 - A payment.
