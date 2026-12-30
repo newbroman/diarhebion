@@ -120,8 +120,8 @@ jobs:
         run: |
           SHA=$(git rev-parse HEAD) bash "$TOOLS/release_plan.sh"
 
-      - name: The page is complete
-        run: node .release-tools/tools/check_page.js
+      - name: The texts are complete
+        run: node .release-tools/tools/check_texts.js
 
       - name: Build
         env:

@@ -1,6 +1,4 @@
-// The proverbs: the Welsh and a rough sound guide. Their meanings are in lang/<language>.json, in the same order.
-// The sound files audio/01.mp3 (and 01s.mp3, slow) follow this order too: tools/voice/make_voice.py.
-const PROVERBS = [
+[
 {"cy":"Dyfal donc a dyr y garreg","say":"DUH-val donk a deer uh GAR-eg"},
 {"cy":"A fo ben, bid bont","say":"ah vaw ben, beed bont"},
 {"cy":"Cenedl heb iaith, cenedl heb galon","say":"KEN-edl heb YAITH, KEN-edl heb GAL-on"},
@@ -64,4 +62,4 @@ const PROVERBS = [
 {"cy":"Gwell synnwyr na chyfoeth","say":"gwehl SUHN-ooir na KHUH-voeth"},
 {"cy":"Gorau cof, cof llyfr","say":"GO-rai KOVE, kove HLIVR"},
 {"cy":"Mae gan gloddiau glustiau","say":"my gan GLOH-dhyai GLIST-yai"}
-];
+]

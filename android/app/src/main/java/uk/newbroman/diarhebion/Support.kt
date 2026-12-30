@@ -15,18 +15,16 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
-import org.json.JSONArray
-import org.json.JSONObject
 
 /**
  * The supporter payments, as in Polski (Martin, 29 Dec 2026). One-off, unlocking nothing, and consumed at once so
  * that they can be made again. Only a copy installed from Google Play ever contacts Play. [show] is given the levels and
- * how the last payment went, as JSON for the page. Call everything here on the main thread.
+ * how the last payment went. Call everything here on the main thread.
  */
 class Support(
     private val activity: Activity,
     private val fromPlay: Boolean,
-    private val show: (String) -> Unit
+    private val show: (State) -> Unit
 ) : PurchasesUpdatedListener {
 
     private val main = Handler(Looper.getMainLooper())
@@ -118,14 +116,17 @@ class Support(
     }
 
     private fun tell() {
-        val levels = JSONArray()
-        for (id in IDS) {
-            val product = products[id] ?: continue
-            val price = product.oneTimePurchaseOfferDetails?.formattedPrice ?: continue
-            levels.put(JSONObject().put("id", id).put("name", product.name).put("price", price))
-        }
-        show(JSONObject().put("levels", levels).put("said", said).toString())
+        show(State(IDS.mapNotNull { id ->
+            val product = products[id] ?: return@mapNotNull null
+            val price = product.oneTimePurchaseOfferDetails?.formattedPrice ?: return@mapNotNull null
+            Level(id, price)
+        }, said))
     }
+
+    data class Level(val id: String, val price: String)
+
+    /** [said] is thanks, pending, failed or empty. */
+    data class State(val levels: List<Level> = emptyList(), val said: String = "")
 
     companion object {
         val IDS = listOf("supporter_small", "supporter_medium", "supporter_large")

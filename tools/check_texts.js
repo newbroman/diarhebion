@@ -1,8 +1,9 @@
-// Fails if a proverb lacks a text or a sound file, or if a language lacks a line the page uses.   node tools/check_page.js
+// Fails if a proverb lacks a text or a sound file, or if a language lacks a line the app uses.   node tools/check_texts.js
 const fs = require('fs'), path = require('path'), A = path.join(process.cwd(), 'android/app/src/main/assets');
-const read = f => fs.readFileSync(path.join(A, f), 'utf8'), html = read('diarhebion.html'), app = read('app.js'), bad = [];
-const P = Function(read('proverbs.js') + ';return PROVERBS')(), langs = fs.readdirSync(A + '/lang').map(f => f.replace('.json', ''));
-const listed = [...html.matchAll(/<option value="([\w-]+)"/g)].map(m => m[1]);
+const read = f => fs.readFileSync(path.join(A, f), 'utf8'), bad = [];
+const P = JSON.parse(read('proverbs.json')), langs = fs.readdirSync(A + '/lang').map(f => f.replace('.json', ''));
+const K = path.join(A, '../java/uk/newbroman/diarhebion'), app = fs.readdirSync(K).map(f => fs.readFileSync(path.join(K, f), 'utf8')).join('\n');
+const listed = [...app.match(/NAMES = linkedMapOf\(([^)]*\)?[^)]*)\n/s)[0].matchAll(/"([\w-]+)" to "/g)].map(m => m[1]);
 if (listed.slice().sort().join() !== langs.slice().sort().join()) bad.push(`languages offered (${listed}) and files (${langs}) differ`);
 P.forEach((p, i) => {
   const n = String(i + 1).padStart(2, '0');
@@ -18,6 +19,8 @@ for (const l of langs) {
   for (const k in EN) if (!ui[k] || ui[k].length === 0 || Array.isArray(EN[k]) && ui[k].length !== EN[k].length || marks(ui[k]) !== marks(EN[k])) bad.push(`${l}: ${k}`);
   if (!ui.help.includes(String(P.length))) bad.push(`${l}: help gives another number of proverbs`);
 }
-for (const m of [...html.matchAll(/data-t="(\w+)"/g), ...app.matchAll(/T\(\)\.(\w+)/g)]) if (!EN[m[1]]) bad.push('no text for ' + m[1]);
+const used = new Set([...app.matchAll(/(?:\bt|texts)\[([^\]]+)\]|(?:say|fill|list)\(("\w+")|note = ([^\n]+)|key: |"(tab\w+)"/g)].flatMap(m => (m.slice(1).join(' ').match(/"(\w+)"/g) || []).concat(m[4] ? `"${m[4]}"` : [])).map(k => k.replace(/"/g, '')));
+for (const k of used) if (!(k in EN)) bad.push('no text for ' + k);
+for (const k in EN) if (!used.has(k)) bad.push('never used: ' + k);
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log(`${P.length} proverbs, languages ${langs.join(', ')}: complete`);
