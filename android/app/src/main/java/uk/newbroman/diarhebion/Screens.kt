@@ -47,7 +47,9 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -270,7 +272,7 @@ fun OrderScreen(model: AppModel, phone: Phone) = Play(model, phone) {
         else {
             FlowRow(Modifier.fillMaxWidth().padding(vertical = 14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
                 o.slots.forEachIndexed { n, k ->
-                    if (k == null) Box(Modifier.size(48.dp).border(1.dp, c.soft, shape))
+                    if (k == null) Box(Modifier.size(48.dp).border(1.dp, c.soft, shape).semantics { contentDescription = t.outOf(n + 1, o.slots.size) })
                     else Press({ model.take(n) }, kind = if (o.fixed[n]) Kind.RIGHT else Kind.WORD, enabled = !o.fixed[n], dim = false, shape = shape, padding = PaddingValues(12.dp, 8.dp)) {
                         Say(buildAnnotatedString { if (o.fixed[n]) append("✓ "); append(welsh(o.words[k])) })
                     }
@@ -335,7 +337,10 @@ private fun Title(text: String) = Say(text, Modifier.padding(top = 22.dp, bottom
 private fun Languages(now: String, choose: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val name = texts["language"]
-    Press({ open = !open }, Modifier.semantics { contentDescription = name + ": " + Texts.NAMES[now] }) { Say(Texts.NAMES.getValue(now) + if (open) "  ▴" else "  ▾", style = Type.button) }
+    Press({ open = !open }, Modifier.semantics {
+        contentDescription = name + ": " + Texts.NAMES[now]
+        if (open) collapse { open = false; true } else expand { open = true; true }
+    }) { Say(Texts.NAMES.getValue(now) + if (open) "  ▴" else "  ▾", style = Type.button) }
     if (open) Column(Modifier.fillMaxWidth().padding(top = 8.dp).background(inks.card, RoundedCornerShape(12.dp)).border(2.dp, inks.line, RoundedCornerShape(12.dp)).selectableGroup()) {
         for ((code, own) in Texts.NAMES) Row(
             Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).selectable(code == now, role = Role.RadioButton) { open = false; choose(code) }.padding(horizontal = 16.dp),
