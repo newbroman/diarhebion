@@ -3,7 +3,8 @@
 The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its lead, the project thread "Lead Diarhebion".
 
 ## State
-- On Google Play as "Diarhebion: Welsh Proverbs", `uk.newbroman.diarhebion`, since 29 Dec 2026. Not public.
+- On Google Play as "Diarhebion: Welsh Proverbs", `uk.newbroman.diarhebion`. **PUBLIC since 30 Dec 2026, 22:39 UTC**: 2.0.0 (4), 178 countries (seen in the Play Console).
+  https://play.google.com/store/apps/details?id=uk.newbroman.diarhebion
 - 1.0 (code 1), English and Polish, no payments: merged (PR 1) and sent to Internal testing 29 Dec 2026.
 - 1.1 (code 2): merged (PR 2) and on Internal testing 29 Dec 2026: 14 languages, supporter payments, version number beside the
   name. The three supporter products are active on Play (174 countries); store texts (12 languages) and pictures are uploaded.
@@ -100,7 +101,7 @@ Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete dr
 
 - Store settings: App, Education, free, all countries.
 - **Sent for Google's review 30 Dec 2026, 22:30 UTC**: 2.0.0 (4) to production, 178 countries, the 11 forms with the answers above, category
-  Education, store page in 12 languages. Martin ticked the rating terms personally. Managed publishing is off: it goes public by itself.
+  Education, store page in 12 languages. Martin ticked the rating terms personally. Approved and public at 22:39 UTC.
 - Rating questions answered: Yes to digital goods and to educational product; No to random purchases and to everything else.
 - The release account could make the production draft with the rights it has. Once public: remove its "Edit and delete draft apps" right.
 - Then promote the build on Internal testing (nothing is rebuilt). Play refuses "completed" on production until the app has been public
