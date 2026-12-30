@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: 4fca550, path: old, sparse-checkout: android }
+        with: { ref: 4fca5506f1cd0dab318839dcbdd0268e8ddf322c, path: old, sparse-checkout: android }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17, cache: gradle }
       - run: |

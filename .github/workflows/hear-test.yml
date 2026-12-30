@@ -1,0 +1,34 @@
+# Tries Bangor University's small Welsh speech models on the 63 proverbs (tools/hear/hear_test.py). The report goes to the
+# branch "claude/hear-report". It publishes nothing and uses no secrets.
+name: Hear test
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/hear/**', '.github/workflows/hear-test.yml']
+permissions:
+  contents: write
+jobs:
+  hear:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: claude/voice-output, path: voices }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet 'transformers<5' numpy
+          mkdir out
+          for m in whisper-tiny-ft-cy-en whisper-base-ft-cv-cy-en-cpp whisper-large-v3-ft-cy-en; do
+            curl -fsSL "https://huggingface.co/api/models/techiaith/$m" | python3 -c "import json,sys;d=json.load(sys.stdin);print('$m','licence:',(d.get('cardData') or {}).get('license'),[t for t in d['tags'] if 'licen' in t],[s['rfilename'] for s in d['siblings']])" | tee -a out/licences.txt || true
+          done
+          python tools/hear/hear_test.py android/app/src/main/assets/proverbs.json voices out/report.md techiaith/whisper-tiny-ft-cy-en
+      - if: always()
+        run: |
+          cd out && git init -q -b claude/hear-report && git add . \
+            && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Hear test" \
+            && git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" claude/hear-report

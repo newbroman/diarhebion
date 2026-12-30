@@ -98,7 +98,7 @@ class ScreensTest(private val lang: String, private val screen: String, private 
         assertEquals(lang, t.code)
         look("1-learn")
         tap(t["hear"]); tap(t["slow"]); assertEquals(listOf("0", "0s"), sound.played)
-        tap(t["record"]); look("2-recording"); tap(t["stopRec"]); look("3-recorded")
+        tap(t["record"]); look("2-recording"); tap("■  " + t["stopRec"]); look("3-recorded")
         tap(t["compare"]); assertEquals(listOf("0", "own"), sound.played.takeLast(2))
         for (i in 1 until model.proverbs.size) { rule.runOnIdle { model.step(1) }; if (i % 4 == 0 || i == 22) look("learn$i") }
         rule.runOnIdle { model.open(3); model.favourite(3) }
