@@ -31,9 +31,13 @@ out = ["| Model | Voice | Words wrong | Right proverb is nearest | Letters off, 
 heard = {}
 for model in sys.argv[4:]:
     try:
-        asr = pipeline("automatic-speech-recognition", model=model, device="cpu")
+        if "parakeet" in model:
+            import nemo.collections.asr as nemo
+            net = nemo.models.ASRModel.from_pretrained(model, map_location="cpu")
+            asr = lambda x, **_: {"text": getattr(r := net.transcribe([x["raw"]], verbose=False)[0], "text", r)}
+        else: asr = pipeline("automatic-speech-recognition", model=model, device="cpu")
     except Exception as e:
-        out.append(f"| {model} | could not be fetched: {type(e).__name__} | | | | |"); print(out[-1]); continue
+        out.append(f"| {model} | could not be fetched: {type(e).__name__} {str(e)[:200]!r} | | | | |"); print(out[-1]); continue
     for v in "012":
         wrong = words = right = 0; off = []; t = time.time()
         for i, p in enumerate(P):

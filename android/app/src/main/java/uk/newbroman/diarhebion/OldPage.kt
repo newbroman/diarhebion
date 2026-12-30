@@ -2,6 +2,7 @@ package uk.newbroman.diarhebion
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebStorage
@@ -30,6 +31,9 @@ object OldPage {
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
                     WebResourceResponse("text/html", "utf-8", "<!DOCTYPE html><title>-</title>".byteInputStream())
 
+                // Without this, Android closes the whole app when the web view's own process ends
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { done(); return true }
+
                 override fun onPageFinished(view: WebView, url: String) {
                     view.evaluateJavascript("JSON.stringify([localStorage.getItem('lang'),localStorage.getItem('at')])") {
                         try {
@@ -38,7 +42,7 @@ object OldPage {
                         } catch (e: Exception) { /* nothing was kept */ }
                         done()
                         WebStorage.getInstance().deleteAllData()
-                        view.destroy()
+                        view.post { view.destroy() }
                     }
                 }
             }

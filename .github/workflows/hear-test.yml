@@ -1,4 +1,4 @@
-# Tries Bangor University's small Welsh speech models on the 63 proverbs (tools/hear/hear_test.py). The report goes to the
+# Tries Bangor University's Welsh speech models on the 63 proverbs (tools/hear/hear_test.py). The report goes to the
 # branch "claude/hear-report". It publishes nothing and uses no secrets.
 name: Hear test
 on:
@@ -21,18 +21,13 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet 'transformers<5' numpy
+          pip install --quiet 'transformers<5' numpy 'nemo_toolkit[asr]'
           mkdir out
-          for a in techiaith DewiBrynJones; do
-            curl -fsSL "https://huggingface.co/api/models?author=$a&full=true&limit=300" | python3 -c "
-          import json,sys
-          for d in json.load(sys.stdin):
-              if d.get('pipeline_tag') == 'automatic-speech-recognition': print(d['id'], [t for t in d['tags'] if 'licen' in t], 'gated' if d.get('gated') else '', d.get('downloads'))" | tee -a out/licences.txt || true
+          for m in techiaith/stt_cy_parakeet_tdt_ctc_110m techiaith/wav2vec2-xlsr-53-ft-cy-en; do
+            curl -fsSL "https://huggingface.co/api/models/$m/tree/main" | python3 -c "import json,sys;print('$m',[(f['path'],round(f['size']/1e6)) for f in json.load(sys.stdin) if f['size']>5e5])" | tee -a out/licences.txt || true
           done
-          for m in techiaith/wav2vec2-xlsr-ft-cy techiaith/whisper-large-ft-cy-en; do
-            curl -fsSL "https://huggingface.co/api/models/$m/tree/main" | python3 -c "import json,sys;print('$m',[(f['path'],round(f['size']/1e6)) for f in json.load(sys.stdin) if f['size']>5e6])" | tee -a out/licences.txt || true
-          done
-          python tools/hear/hear_test.py android/app/src/main/assets/proverbs.json voices out/report.md techiaith/wav2vec2-xlsr-ft-cy
+          curl -fsSL https://huggingface.co/techiaith/stt_cy_parakeet_tdt_ctc_110m/raw/main/README.md -o out/parakeet-card.md || true
+          python tools/hear/hear_test.py android/app/src/main/assets/proverbs.json voices out/report.md techiaith/stt_cy_parakeet_tdt_ctc_110m techiaith/wav2vec2-xlsr-53-ft-cy-en
       - if: always()
         run: |
           cd out && git init -q -b claude/hear-report && git add . \

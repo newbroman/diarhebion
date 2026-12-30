@@ -14,7 +14,7 @@ adb install -r "$OLD" && adb shell am start -W -n $P/.MainActivity; sleep 12
 has "1 of 63"; for i in 1 2 3; do tap Next; done; has "4 of 63"; shot 0-old; sleep 3
 adb shell am force-stop $P; adb logcat -c
 adb install -r "$NEW" && adb shell am start -W -n $P/.MainActivity; sleep 6
-has "4 of 63"; shot 1-new
+has "4 of 63" || adb logcat -d | grep -vE "nativeloader|dex2oat" | grep -E "diarhebion|DEBUG|libc  |AndroidRuntime|chromium|WebView|ActivityTaskManager|died" | tail -90 | cut -c1-260; shot 1-new
 tap Listen; sleep 3; tap Slowly; sleep 1; adb shell dumpsys audio | grep -A3 "players:" | head -8
 adb shell pm grant $P android.permission.RECORD_AUDIO; tap "Record yourself"; shot 2-recording; has "Recording. Say the proverb"
 sleep 2; tap "■  Stop"; sleep 1; shot 3-recorded; screen | grep -oE 'No voice was heard|Compare' | head -1
