@@ -14,6 +14,7 @@
  "means": "Che cosa significa: ",
  "sayIt": "Pronuncia (all’inglese): ",
  "sounds": "Il gallese ha suoni che in italiano non ci sono. «Ll» è una «l» soffiata, senza voce; «dd» è come il «th» dell’inglese «this»; «ch» è una «h» forte e raschiata in gola, come nel tedesco «Bach».",
+ "spell": "Nella trascrizione «hl» sta per «ll», «dh» per «dd», «kh» per «ch» e «v» per «f». «Ai» si legge come in «mai».",
  "flipTip": "Tocca la carta per girarla.",
  "again": "Ripassa",
  "knew": "La sapevo",
@@ -24,7 +25,7 @@
  "which": "Quale proverbio gallese significa questo?",
  "score": "Punti: {n}",
  "right": "Giusto!",
- "wrong": "Stavolta no. Quello giusto è in verde.",
+ "wrong": "Stavolta no. Quello giusto è segnato con ✓.",
  "playAgain": "Gioca ancora",
  "of": "{a} di {b}",
  "marks": [

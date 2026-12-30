@@ -14,6 +14,7 @@
  "means": "Bedeutung: ",
  "sayIt": "Aussprache (englische Umschrift): ",
  "sounds": "Walisisch hat Laute, die es im Deutschen nicht gibt. „Ll“ ist ein stimmloses, gehauchtes l (Zunge wie beim l, dann kräftig pusten), „dd“ klingt wie das „th“ im englischen „this“, also wie ein weiches, gelispeltes s, und „ch“ wie in „Bach“.",
+ "spell": "In der Umschrift steht „hl“ für „ll“, „dh“ für „dd“, „kh“ für „ch“ und „v“ für „f“. „Ai“ klingt wie in „Mai“.",
  "flipTip": "Tippe auf die Karte, um sie umzudrehen.",
  "again": "Nochmal",
  "knew": "Gewusst",
@@ -24,7 +25,7 @@
  "which": "Welches walisische Sprichwort bedeutet das?",
  "score": "Punkte: {n}",
  "right": "Richtig!",
- "wrong": "Diesmal nicht. Die richtige Antwort ist grün.",
+ "wrong": "Diesmal nicht. Die richtige Antwort ist mit ✓ markiert.",
  "playAgain": "Noch einmal spielen",
  "of": "{a} von {b}",
  "marks": [

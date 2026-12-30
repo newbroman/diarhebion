@@ -13,9 +13,9 @@ const flower = svg.replace(/<path fill="#1f6f5c"[^>]*\/>/, '').replace('viewBox=
 const SCREENS = [
   ['63 Welsh proverbs, spoken for you', () => { at = 4; drawLearn(); }],
   ['Hear them slowly and see how to say them', () => { at = 57; drawLearn(); }],
-  ['Test yourself with cards', () => { open('cards'); welshFirst = true; pack = [8].concat(pack.filter(i => i !== 8)); turned = true; drawCard(); }],
-  ['Ten questions, four proverbs each', () => { open('quiz'); quiz.asks[2] = 9; quiz.n = 2; quiz.right = 2; quiz.opts = [2, 9, 6, 18]; quiz.picked = 9; quiz.right = 3; drawQuiz(); }],
-  ['Put the words in order', () => { open('order'); puzzle = { i: 6, words: wordsOf(6), pool: [], put: [] }; const n = puzzle.words.length; puzzle.pool = puzzle.words.map((w, k) => (k + 2) % n); puzzle.put = [0, 1]; drawOrder(''); }],
+  ['Test yourself with cards', () => { show('cards'); welshFirst = true; pack = [8].concat(pack.filter(i => i !== 8)); turned = true; drawCard(); }],
+  ['Ten questions, four proverbs each', () => { show('quiz'); quiz.asks[2] = 9; quiz.n = 2; quiz.right = 2; quiz.opts = [2, 9, 6, 18]; quiz.picked = 9; quiz.right = 3; drawQuiz(); }],
+  ['Put the words in order', () => { show('order'); puzzle = { i: 6, words: wordsOf(6), pool: [], put: [] }; const n = puzzle.words.length; puzzle.pool = puzzle.words.map((w, k) => (k + 2) % n); puzzle.put = [0, 1]; drawOrder(''); }],
   ['Easy on the eyes at night', () => { at = 7; drawLearn(); }, 'dark'],
 ];
 

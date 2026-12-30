@@ -14,6 +14,7 @@
  "means": "Ý nghĩa: ",
  "sayIt": "Cách đọc (theo tiếng Anh): ",
  "sounds": "Tiếng Wales có những âm mà tiếng Việt không có. “Ll” giống âm “l” nhưng không rung dây thanh, hơi thổi mạnh qua hai bên lưỡi; “dd” giống “th” trong từ tiếng Anh “this” (đặt đầu lưỡi giữa hai hàm răng, khác với “đ”); còn “ch” gần giống “kh” của ta nhưng khàn và sâu hơn, chứ không đọc như “ch” tiếng Việt.",
+ "spell": "Trong phần cách đọc, “hl” là “ll”, “dh” là “dd”, “kh” là “ch” và “v” là “f”. “Ai” đọc như trong “hai”.",
  "flipTip": "Chạm vào thẻ để lật.",
  "again": "Xem lại",
  "knew": "Đã thuộc",
@@ -24,7 +25,7 @@
  "which": "Câu tục ngữ Wales nào có nghĩa này?",
  "score": "Điểm: {n}",
  "right": "Đúng rồi!",
- "wrong": "Lần này chưa đúng. Đáp án đúng có màu xanh lá.",
+ "wrong": "Lần này chưa đúng. Đáp án đúng có dấu ✓.",
  "playAgain": "Chơi lại",
  "of": "{a} / {b}",
  "marks": [

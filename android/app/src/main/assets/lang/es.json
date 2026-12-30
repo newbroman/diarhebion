@@ -14,6 +14,7 @@
  "means": "Qué significa: ",
  "sayIt": "Pronunciación (a la inglesa): ",
  "sounds": "El galés tiene sonidos que el español no tiene. La «ll» no suena como la nuestra: es una ele sorda y soplada (pon la lengua como para una ele y sopla). La «dd» suena como la d suave de «cada», y la «ch», como la jota de «jamón».",
+ "spell": "En la pronunciación escrita, «hl» equivale a «ll», «dh» a «dd», «kh» a «ch» y «v» a «f». «Ai» suena como en «aire».",
  "flipTip": "Toca la tarjeta para darle la vuelta.",
  "again": "Repetir",
  "knew": "Me la sé",
@@ -24,7 +25,7 @@
  "which": "¿Qué refrán galés significa esto?",
  "score": "Puntos: {n}",
  "right": "¡Correcto!",
- "wrong": "Esta vez no. La respuesta correcta está en verde.",
+ "wrong": "Esta vez no. La respuesta correcta lleva la marca ✓.",
  "playAgain": "Jugar otra vez",
  "of": "{a} de {b}",
  "marks": [

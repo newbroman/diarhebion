@@ -16,26 +16,34 @@
 @font-face{font-family:Newsreader;font-style:italic;src:url(fonts/newsreader-vietnamese-wght-italic.woff2);font-weight:200 800;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 :root{color-scheme:light dark;
   --paper:#f3ecda;--card:#fffaf0;--card-2:#e9dcbe;--ink:#221a12;--soft:#5f4e39;--line:#221a12;
-  --brand:#1f6f5c;--brand-text:#15493d;--on-brand:#fff;--red:#a31f28;--gold:#d49a2b;--on-gold:#2e1e04;--blue:#35618f}
+  --brand:#1f6f5c;--brand-text:#15493d;--on-brand:#fff;--red:#a31f28;--gold:#d49a2b;--on-gold:#2e1e04;--blue:#35618f;--focus:#9a690d}
 @media (prefers-color-scheme:dark){:root{
   --paper:#16201c;--card:#1f2c27;--card-2:#26362f;--ink:#f3ecda;--soft:#c3b99f;--line:#6f7f74;
-  --brand:#2a8570;--brand-text:#8fd6c2;--on-brand:#fff;--red:#b8323b;--gold:#d49a2b;--on-gold:#2e1e04;--blue:#3f6f9f}}
+  --brand:#247764;--brand-text:#8fd6c2;--on-brand:#fff;--red:#b8323b;--gold:#d49a2b;--on-gold:#2e1e04;--blue:#3f6f9f;--focus:#d49a2b}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.4 Newsreader,Georgia,serif;overflow-wrap:break-word}
-.wrap{max-width:35rem;margin:0 auto;padding:0 1rem 2.5rem}
+.wrap{max-width:35rem;margin:0 auto;padding:0 1rem 2.5rem;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1 0 auto;width:100%}
+#play{display:flex;flex-direction:column}
+/* Learn: Back and Next stay at the foot of the screen, however long the proverb is */
+#learn{flex:1 0 auto;display:flex;flex-direction:column}
+#learn .step{position:sticky;bottom:0;margin-top:auto;padding:.7rem 0;background:var(--paper);box-shadow:0 -.5rem .6rem var(--paper)}
+.off{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#toast{position:fixed;left:1rem;right:1rem;bottom:5rem;max-width:33rem;margin:0 auto;padding:.8rem 1rem;border-radius:12px;background:var(--ink);color:var(--paper);text-align:center;font-weight:600}
+#toast:empty{display:none}
 button,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 header{display:flex;align-items:center;gap:.7rem;padding:1rem 0 .8rem}
-header svg{width:min(3rem,13vw);height:min(3rem,13vw);flex:none}
+header svg{width:3rem;height:3rem;width:min(3rem,13vw);height:min(3rem,13vw);flex:none}
 header div{min-width:0}
-h1{font:900 min(1.9rem,7.2vw)/1.05 Fraunces,serif;margin:0;color:var(--brand-text)}
+h1{font:900 1.7rem/1.05 Fraunces,serif;font:900 min(1.9rem,7.2vw)/1.05 Fraunces,serif;margin:0;color:var(--brand-text)}
 .ver{font:400 .95rem Newsreader,serif;color:var(--soft);white-space:nowrap}
 .subtitle{margin:.2rem 0 0;font-style:italic;color:var(--soft);font-size:.95rem;line-height:1.2}
-.help-open{margin-left:auto;flex:none;width:2.9rem;height:2.9rem;border-radius:50%;border:2px solid var(--line);background:var(--card);font:700 1.25rem Fraunces,serif}
+.help-open{margin-left:auto;flex:none;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--line);background:var(--card);font:700 1.25rem Fraunces,serif}
 nav{display:flex;gap:4px;background:var(--card-2);border:2px solid var(--line);border-radius:14px;padding:4px;margin-bottom:1rem}
-nav button{flex:1;min-width:0;min-height:3rem;border:0;border-radius:9px;background:none;padding:.3rem .1rem;font:600 min(.95rem,4.6vw)/1.15 Fraunces,serif;color:var(--ink)}
-nav small{display:block;font:400 min(.8rem,3.7vw) Newsreader,serif;color:var(--soft)}
+nav button{flex:1;min-width:0;min-height:3rem;border:0;border-radius:9px;background:none;padding:.3rem .1rem;font:600 .85rem/1.15 Fraunces,serif;font:600 min(.95rem,4.6vw)/1.15 Fraunces,serif;color:var(--ink)}
+nav small{display:block;font:400 .75rem Newsreader,serif;font:400 min(.8rem,3.7vw) Newsreader,serif;color:var(--soft)}
 nav [aria-selected=true]{background:var(--brand);color:var(--on-brand)}
 nav [aria-selected=true] small{color:var(--on-brand)}
 [hidden]{display:none!important}
@@ -48,6 +56,7 @@ html:lang(ja) .lit,html:lang(zh) .lit,html:lang(ja) .subtitle,html:lang(zh) .sub
 .mean{margin:.9rem 0 0;padding-top:.9rem;border-top:1px dashed var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
 .btn{min-height:3rem;padding:.5rem 1rem;border:2px solid var(--line);border-radius:12px;background:var(--card);font:600 1rem/1.2 Fraunces,serif}
+.btn:disabled{opacity:.5}
 .btn.wide{flex:1}
 .btn.go{background:var(--brand);color:var(--on-brand)}
 .btn.sound{background:var(--gold);color:var(--on-gold)}
@@ -61,7 +70,7 @@ html:lang(ja) .lit,html:lang(zh) .lit,html:lang(ja) .subtitle,html:lang(zh) .sub
 .opt.wrong{background:var(--red);color:#fff}
 .target{min-height:4.4rem;border:2px dashed var(--soft);border-radius:13px;padding:.6rem;margin:.9rem 0}
 .words{display:flex;flex-wrap:wrap;gap:.5rem;align-content:flex-start}
-.word{min-height:2.9rem;padding:.4rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--card);font-size:1.1rem}
+.word{min-width:3rem;min-height:3rem;padding:.4rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--card);font-size:1.1rem}
 .target .word{background:var(--blue);color:#fff}
 .note{min-height:1.6rem;margin:.7rem 0 0;font:700 1.1rem/1.3 Fraunces,serif;text-align:center}
 .big{font:900 3.6rem/1 Fraunces,serif;color:var(--brand-text);margin:0}
@@ -85,14 +94,14 @@ html:lang(ja) .lit,html:lang(zh) .lit,html:lang(ja) .subtitle,html:lang(zh) .sub
   </header>
 
   <main id="play">
-    <nav role="tablist">
-      <button role="tab" data-tab="learn"><span lang="cy">Dysgu</span><small data-t="tabLearn"></small></button>
-      <button role="tab" data-tab="cards"><span lang="cy">Cardiau</span><small data-t="tabCards"></small></button>
-      <button role="tab" data-tab="quiz"><span lang="cy">Cwis</span><small data-t="tabQuiz"></small></button>
-      <button role="tab" data-tab="order"><span lang="cy">Trefnu</span><small data-t="tabOrder"></small></button>
+    <nav role="tablist" aria-label="Diarhebion">
+      <button role="tab" id="t-learn" data-tab="learn" aria-controls="learn" aria-selected="true"><span lang="cy">Dysgu</span><small data-t="tabLearn"></small></button>
+      <button role="tab" id="t-cards" data-tab="cards" aria-controls="cards" aria-selected="false"><span lang="cy">Cardiau</span><small data-t="tabCards"></small></button>
+      <button role="tab" id="t-quiz" data-tab="quiz" aria-controls="quiz" aria-selected="false"><span lang="cy">Cwis</span><small data-t="tabQuiz"></small></button>
+      <button role="tab" id="t-order" data-tab="order" aria-controls="order" aria-selected="false"><span lang="cy">Trefnu</span><small data-t="tabOrder"></small></button>
     </nav>
 
-    <section id="learn">
+    <section id="learn" role="tabpanel" aria-labelledby="t-learn">
       <div class="card">
         <p class="cy" lang="cy" id="l-cy"></p><p class="say" id="l-say"></p>
         <p class="tr" id="l-tr"></p><p class="lit" id="l-lit"></p><p class="mean" id="l-mean"></p>
@@ -102,19 +111,19 @@ html:lang(ja) .lit,html:lang(zh) .lit,html:lang(ja) .subtitle,html:lang(zh) .sub
           <span class="count" id="l-count"></span>
         </div>
       </div>
-      <div class="row"><button class="btn wide" id="l-back" data-t="back"></button><button class="btn wide go" id="l-next" data-t="next"></button></div>
-      <p class="tip" data-t="sounds"></p>
+      <p class="tip" data-t="sounds"></p><p class="tip" data-t="spell"></p>
+      <div class="row step"><button class="btn wide" id="l-back" data-t="back"></button><button class="btn wide go" id="l-next" data-t="next"></button></div>
     </section>
 
-    <section id="cards" hidden>
+    <section id="cards" role="tabpanel" aria-labelledby="t-cards" hidden>
       <div class="bar"><span id="c-count"></span><button class="btn" id="c-dir"></button></div>
-      <button class="card flip" id="c-card" aria-live="polite"></button>
+      <button class="card flip" id="c-card"></button>
       <p class="tip" data-t="flipTip"></p>
       <div class="row"><button class="btn sound wide" id="c-hear" data-t="hear"></button></div>
       <div class="row"><button class="btn wide" id="c-again" data-t="again"></button><button class="btn wide go" id="c-knew" data-t="knew"></button></div>
     </section>
 
-    <section id="quiz" hidden>
+    <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
       <div id="q-play">
         <div class="bar"><span id="q-count"></span><span id="q-score"></span></div>
         <p class="tr" id="q-ask"></p><p class="tip" data-t="which"></p>
@@ -128,7 +137,7 @@ html:lang(ja) .lit,html:lang(zh) .lit,html:lang(ja) .subtitle,html:lang(zh) .sub
       </div>
     </section>
 
-    <section id="order" hidden>
+    <section id="order" role="tabpanel" aria-labelledby="t-order" hidden>
       <div class="card">
         <p class="tr" id="o-tr"></p>
         <div class="target words" id="o-target" lang="cy"></div>
@@ -156,6 +165,8 @@ html:lang(ja) .lit,html:lang(zh) .lit,html:lang(ja) .subtitle,html:lang(zh) .sub
     <p class="version" id="version"></p>
   </main>
 </div>
+<p class="off" id="live" aria-live="polite"></p>
+<p id="toast" role="status"></p>
 <script src="proverbs.js"></script>
 <script src="app.js"></script>
 </body>

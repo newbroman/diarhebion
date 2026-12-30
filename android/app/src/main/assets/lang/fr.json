@@ -14,6 +14,7 @@
  "means": "Ce que ça veut dire : ",
  "sayIt": "Prononciation (à l’anglaise) : ",
  "sounds": "Le gallois a des sons que le français n’a pas. Le « ll » est un l soufflé, sans la voix (placez la langue comme pour un l et soufflez). Le « dd » ressemble à un z prononcé avec la langue entre les dents (le « th » de l’anglais « this »). Le « ch » ne se dit pas comme en français : il est raclé, comme un r très soufflé ou la jota espagnole.",
+ "spell": "Dans la transcription, « hl » note « ll », « dh » note « dd », « kh » note « ch » et « v » note « f ». « Ai » se dit comme dans « ail ».",
  "flipTip": "Touchez la carte pour la retourner.",
  "again": "À revoir",
  "knew": "Je savais",
@@ -24,7 +25,7 @@
  "which": "Quel proverbe gallois veut dire cela ?",
  "score": "Score : {n}",
  "right": "Bonne réponse !",
- "wrong": "Pas cette fois. La bonne réponse est en vert.",
+ "wrong": "Pas cette fois. La bonne réponse est marquée d’un ✓.",
  "playAgain": "Rejouer",
  "of": "{a} sur {b}",
  "marks": [

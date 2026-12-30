@@ -14,6 +14,7 @@
  "means": "O que quer dizer: ",
  "sayIt": "Pronúncia (grafia inglesa): ",
  "sounds": "O galês tem sons que o português não tem. “Ll” é um “l” soprado, sem voz, com o ar saindo pelos lados da língua; “dd” é o “th” do inglês “this”, parecido com um “d” com a língua nos dentes, deixando o ar passar; e “ch” lembra o “rr” de “carro” no sotaque carioca, só que mais raspado.",
+ "spell": "Na pronúncia escrita, “hl” representa “ll”, “dh” representa “dd”, “kh” representa “ch” e “v” representa “f”. “Ai” soa como em “pai”.",
  "flipTip": "Toque no cartão para virá-lo.",
  "again": "Ver de novo",
  "knew": "Já sabia",
@@ -24,7 +25,7 @@
  "which": "Qual provérbio galês quer dizer isto?",
  "score": "Pontos: {n}",
  "right": "Certo!",
- "wrong": "Não foi desta vez. O certo está em verde.",
+ "wrong": "Não foi desta vez. O certo está marcado com ✓.",
  "playAgain": "Jogar de novo",
  "of": "{a} de {b}",
  "marks": [

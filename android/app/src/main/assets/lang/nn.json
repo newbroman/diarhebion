@@ -14,6 +14,7 @@
  "means": "Kva det tyder: ",
  "sayIt": "Uttale (engelsk skrivemåte): ",
  "sounds": "Walisisk har lydar som ikkje finst i norsk. «Ll» er ein ustemd l der lufta vert pressa ut på sidene av tunga, «dd» er som «th» i engelsk «this», og «ch» er som i tysk «Bach», lenger bak i munnen enn kj-lyden vår.",
+ "spell": "I uttalen står «hl» for «ll», «dh» for «dd», «kh» for «ch» og «v» for «f». «Ai» er som i «hai».",
  "flipTip": "Trykk på kortet for å snu det.",
  "again": "Vis att",
  "knew": "Eg kunne det",
@@ -24,7 +25,7 @@
  "which": "Kva for eit walisisk ordtak tyder dette?",
  "score": "Poeng: {n}",
  "right": "Rett!",
- "wrong": "Ikkje denne gongen. Det rette er grønt.",
+ "wrong": "Ikkje denne gongen. Det rette er merkt med ✓.",
  "playAgain": "Spel på nytt",
  "of": "{a} av {b}",
  "marks": [

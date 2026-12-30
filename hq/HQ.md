@@ -8,8 +8,14 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 1.1 (code 2): merged (PR 2) and on Internal testing 29 Dec 2026: 14 languages, supporter payments, version number beside the
   name. The three supporter products are active on Play (174 countries); store texts (12 languages) and pictures are uploaded.
 - 1.1.1 (code 3): on Internal testing 29 Dec 2026, on Martin's tap. Support section at the end of Help.
-- Impeccable review of 1.1.1, 29 Dec 2026: 16 of 20, https://claude.ai/artifact/RbpAHt1RY2x6E6VsTALMj8 . Nothing from it is fixed
-  yet: Martin is also asking Google Gemini for a review.
+- Impeccable review of 1.1.1, 29 Dec 2026: 16 of 20, https://claude.ai/artifact/RbpAHt1RY2x6E6VsTALMj8 . Google Gemini
+  reviewed the same version on 30 Dec 2026 (Martin pasted it).
+- 1.1.2 (code 4): fixes what is real in both reviews. Waits for Martin's yes to merge and send. New score 18 of 20.
+  Sound guides were checked against Bangor's pronouncing dictionary: 12 proverbs changed. In the guides, `ai` is always
+  as in "aisle", `ay` as in "day"; `hl` = ll, `dh` = dd, `kh` = ch, `v` = f.
+  Not taken from Gemini: waiting for the sound to start, keeping decoded sounds in memory, a guard for a missing `fromPlay`,
+  link attributes (the Android shell already opens links in the browser), hiding the first word's capital in Order (it is a
+  helpful first step). Its section 4 is ideas for Martin to choose from.
 
 ## Martin's decisions
 - 29 Dec 2026: add the app to Google Play through Internal testing.

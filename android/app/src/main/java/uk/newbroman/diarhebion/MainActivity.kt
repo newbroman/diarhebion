@@ -122,11 +122,6 @@ class MainActivity : AppCompatActivity() {
         fun fromPlay(): Boolean = installedFromPlay()
 
         @JavascriptInterface
-        fun toast(text: String) {
-            runOnUiThread { Toast.makeText(this@MainActivity, text, Toast.LENGTH_LONG).show() }
-        }
-
-        @JavascriptInterface
         fun openStorePage(ifItFails: String) {
             runOnUiThread {
                 try {
