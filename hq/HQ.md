@@ -85,7 +85,6 @@ Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete dr
 
 ## Going public
 - 30 Dec 2026, Martin, after trying it on a phone: "both work well , lets take them through to production" (Diarhebion and Wierszyki).
-- Play Console, seen 30 Dec 2026 21:58 UTC: all 11 App content forms empty, no category, no production release.
 - Answers, approved by Martin 30 Dec 2026 22:02 UTC ("I approve to Hebion's answers for Google. Let's take it public"): https://claude.ai/artifact/HtFLyKudSdFXPjz7iyNcoB
 
 | Form | Answer |
@@ -100,6 +99,10 @@ Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete dr
 | Trader status | As for the other apps; terms https://newbroman.github.io/diarhebion/terms.html |
 
 - Store settings: App, Education, free, all countries.
+- **Sent for Google's review 30 Dec 2026, 22:30 UTC**: 2.0.0 (4) to production, 178 countries, the 11 forms with the answers above, category
+  Education, store page in 12 languages. Martin ticked the rating terms personally. Managed publishing is off: it goes public by itself.
+- Rating questions answered: Yes to digital goods and to educational product; No to random purchases and to everything else.
+- The release account could make the production draft with the rights it has. Once public: remove its "Edit and delete draft apps" right.
 - Then promote the build on Internal testing (nothing is rebuilt). Play refuses "completed" on production until the app has been public
   once, so: status draft, then finish it in the Console and send it for review in Publishing overview (as in Polska's `hq/PLAY.md`).
 
