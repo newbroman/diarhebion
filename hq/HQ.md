@@ -8,8 +8,27 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 1.1 (code 2): merged (PR 2) and on Internal testing 29 Dec 2026: 14 languages, supporter payments, version number beside the
   name. The three supporter products are active on Play (174 countries); store texts (12 languages) and pictures are uploaded.
 - 1.1.1 (code 3): on Internal testing 29 Dec 2026, on Martin's tap. Support section at the end of Help.
-- Impeccable review of 1.1.1, 29 Dec 2026: 16 of 20, https://claude.ai/artifact/RbpAHt1RY2x6E6VsTALMj8 . Nothing from it is fixed
-  yet: Martin is also asking Google Gemini for a review.
+- Impeccable review of 1.1.1, 29 Dec 2026: 16 of 20, https://claude.ai/artifact/RbpAHt1RY2x6E6VsTALMj8 . Google Gemini
+  reviewed the same version on 30 Dec 2026 (Martin pasted it).
+- 1.1.2 (30 Dec 2026, PR 6): the fixes from both reviews, still as a web page, 18 of 20:
+  https://claude.ai/artifact/6tzj7n34yzw3etxDb6HKjX . Never merged or sent: 2.0.0 contains it.
+- 2.0.0 (code 4): the app rewritten in Kotlin with Jetpack Compose, with the seven ideas from that review: list with search and
+  favourites, cards and quiz scores remembered, record yourself, listening quiz, kinder Order, proverb of the day widget, slow
+  sound in Cards. Same package name and key; an update keeps the language and the place in Learn (`OldPage.kt`).
+  On Internal testing since 30 Dec 2026 01:30 UTC, sent from the branch `claude/kotlin` (PR 7) on Martin's "push to play".
+  Martin approved the new wording in `privacy.html`, the merge and the store listing on a card, 30 Dec 2026 01:47 UTC.
+- Impeccable's native Android audit of 2.0.0: 17 of 20, https://claude.ai/artifact/DmiesWuKZPPK1PsaUBZCud (not comparable with the
+  web audit's 18 for 1.1.2). In the first two emulator runs the app closed itself on the first start after the update from 1.1.1;
+  the exact cause was not seen in the log, only that it happened while the old web view was read. Two runs since the change passed.
+- Speech recognition, tested 30 Dec 2026 (`tools/hear/`, report on `claude/hear-report`): Bangor's
+  `techiaith/stt_cy_parakeet_tdt_ctc_110m` (Apache 2.0, its NOTICE must travel with it) picked the right proverb 188 of 189 times
+  from three computer voices, with about half the words misheard; about 130 MB. Good enough for "which proverb", not for marking
+  pronunciation. Not in the app; Martin's decision.
+- About the reviews. Sound guides were checked against Bangor's pronouncing dictionary: 12 proverbs changed. In the guides, `ai` is always
+  as in "aisle", `ay` as in "day"; `hl` = ll, `dh` = dd, `kh` = ch, `v` = f.
+  Not taken from Gemini: waiting for the sound to start, keeping decoded sounds in memory, a guard for a missing `fromPlay`,
+  link attributes (the Android shell already opens links in the browser), hiding the first word's capital in Order (it is a
+  helpful first step). Its section 4 is ideas for Martin to choose from.
 
 ## Martin's decisions
 - 29 Dec 2026: add the app to Google Play through Internal testing.
@@ -19,7 +38,10 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 29 Dec 2026: the icon and the screenshots for the store are Claude's job.
 - 29 Dec 2026, on a card: merge 1.1, send it to Internal testing, upload the store texts and pictures, create the three levels.
 - 29 Dec 2026: the support section goes at the end of Help, just above the version number, and looks like the rest of the page (1.1.1).
-- 29 Dec 2026: the app should become a native Kotlin app, but this is ON HOLD until Martin says so.
+- 29 Dec 2026: the app should become a native Kotlin app; put on hold the same day.
+- 30 Dec 2026: "Let's apply all your ideas as the impeccable review of both apps also gone through. When ready, convert to Kotlin and
+  then push to play." So the hold is over: all seven ideas, in Kotlin, then Internal testing.
+- 30 Dec 2026, for every app: listening happens inside the app, never in Google's pop-up window. Asking for the microphone is fine.
 
 ## Where it came from
 - June 2026: two test APKs (GitHub release v1.0), one in English and one in Polish, `com.example.diarhebion`, debug-signed.
@@ -41,13 +63,14 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
   `en_US-ljspeech-medium` (its card: trained from scratch on LJ Speech, public domain; both cards read 29 Dec 2026)
   (https://huggingface.co/techiaith/cy_en_GB-bu_tts). Only finished recordings are in the app. Three voices exist (0, 1, 2);
   the app has voice 0.
-- Fonts: SIL Open Font License, text in `assets/fonts/OFL.txt`.
+- Fonts: SIL Open Font License, text in `assets/OFL.txt`.
 
 ## Against the shared baseline
 | Item | State |
 |---|---|
 | Feedback button, Help with version at the bottom, privacy link, bars, dark theme, target 36, minify, no tracking | done |
 | Release from GitHub | `release.yml` and `listing.yml` copied from Polska; need three secrets |
+| Permissions | 2.0.0 adds the microphone, only for "Record yourself": in memory, at most 10 seconds, never saved or sent |
 | Supporter payments | in 1.1, copied from Polska. Its library adds the internet, network state and billing permissions |
 | 14 languages | in 1.1, translated by Claude from the English; checked by nobody else |
 

@@ -1,0 +1,37 @@
+# Tries Bangor University's small Welsh speech model on the 63 proverbs (tools/hear/hear_test.py). The report goes to the
+# branch "claude/hear-report". It publishes nothing and uses no secrets.
+name: Hear test
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/hear/**', '.github/workflows/hear-test.yml']
+permissions:
+  contents: write
+jobs:
+  hear:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: claude/voice-output, path: voices }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet numpy sherpa-onnx onnxruntime onnx
+          mkdir out && cd out
+          curl -fsSL https://huggingface.co/techiaith/stt_cy_parakeet_tdt_ctc_110m/resolve/main/stt_cy_parakeet_tdt_ctc_110m.tar.gz | tar xz -C ..
+          cd .. && d=$(dirname "$(find . -name model.onnx | head -1)") && cp "$d/NOTICE" "$d/MODEL_CARD.md" out/
+          python -c "
+          import sys
+          from onnxruntime.quantization import quantize_dynamic, QuantType
+          quantize_dynamic(sys.argv[1] + '/model.onnx', sys.argv[1] + '/model.int8.onnx', weight_type=QuantType.QUInt8)" "$d"
+          ls -la "$d" | tee out/sizes.txt
+          python tools/hear/hear_test.py android/app/src/main/assets/proverbs.json voices out/report.md "$d/model.onnx" "$d/model.int8.onnx"
+      - if: always()
+        run: |
+          cd out && git init -q -b claude/hear-report && git add . \
+            && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Hear test" \
+            && git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" claude/hear-report

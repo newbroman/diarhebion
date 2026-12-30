@@ -5,7 +5,7 @@ Voice: techiaith/cy_en_GB-bu_tts, the CC0 file (public domain; warm-started from
 Do not take rhasspy's cy_GB-bu_tts-medium from before 17 Dec 2026, which the June 2026 app used: it was made from the
 "lessac" voice, whose recordings are licensed for research only.
 
-Runs in .github/workflows/voice.yml. Usage: make_voice.py <model.onnx> <proverbs.js> <out folder>
+Runs in .github/workflows/voice.yml. Usage: make_voice.py <model.onnx> <proverbs.json> <out folder>
 Writes <out>/<voice 0-2>/01.mp3 and 01s.mp3 and so on, and <out>/report.json.
 """
 import json, re, subprocess, sys, wave

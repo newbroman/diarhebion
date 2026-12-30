@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="bg">#16201c</color>
-    <bool name="light_bars">false</bool>
+    <color name="card">#1f2c27</color>
+    <color name="ink">#f3ecda</color>
+    <color name="line">#6f7f74</color>
+    <color name="brand_text">#8fd6c2</color>
 </resources>

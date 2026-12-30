@@ -27,7 +27,7 @@ jobs:
           for f in cy_en_GB-bu_tts-bangor-cc0-medium.onnx cy_en_GB-bu_tts-bangor-cc0-medium.onnx.json; do
             curl -fsSL -o "model/$f" "$base/$f"; done
           curl -fsSL -o out/MODEL_README.md "$base/README.md"
-          python tools/voice/make_voice.py model/cy_en_GB-bu_tts-bangor-cc0-medium.onnx android/app/src/main/assets/proverbs.js out
+          python tools/voice/make_voice.py model/cy_en_GB-bu_tts-bangor-cc0-medium.onnx android/app/src/main/assets/proverbs.json out
           (cd model && sha256sum *) > out/SHA256SUMS; pip freeze | grep -i techiaith >> out/SHA256SUMS
       - run: |
           cd out && git init -q -b claude/voice-output && git add . \
