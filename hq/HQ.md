@@ -7,6 +7,9 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 1.0 (code 1), English and Polish, no payments: merged (PR 1) and sent to Internal testing 29 Dec 2026.
 - 1.1 (code 2): merged (PR 2) and on Internal testing 29 Dec 2026: 14 languages, supporter payments, version number beside the
   name. The three supporter products are active on Play (174 countries); store texts (12 languages) and pictures are uploaded.
+- 1.1.1 (code 3): on Internal testing 29 Dec 2026, on Martin's tap. Support section at the end of Help.
+- Impeccable review of 1.1.1, 29 Dec 2026: 16 of 20, https://claude.ai/artifact/RbpAHt1RY2x6E6VsTALMj8 . Nothing from it is fixed
+  yet: Martin is also asking Google Gemini for a review.
 
 ## Martin's decisions
 - 29 Dec 2026: add the app to Google Play through Internal testing.
@@ -16,6 +19,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 29 Dec 2026: the icon and the screenshots for the store are Claude's job.
 - 29 Dec 2026, on a card: merge 1.1, send it to Internal testing, upload the store texts and pictures, create the three levels.
 - 29 Dec 2026: the support section goes at the end of Help, just above the version number, and looks like the rest of the page (1.1.1).
+- 29 Dec 2026: the app should become a native Kotlin app, but this is ON HOLD until Martin says so.
 
 ## Where it came from
 - June 2026: two test APKs (GitHub release v1.0), one in English and one in Polish, `com.example.diarhebion`, debug-signed.
