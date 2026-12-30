@@ -15,6 +15,15 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 2.0.0 (code 4): the app rewritten in Kotlin with Jetpack Compose, with the seven ideas from that review: list with search and
   favourites, cards and quiz scores remembered, record yourself, listening quiz, kinder Order, proverb of the day widget, slow
   sound in Cards. Same package name and key; an update keeps the language and the place in Learn (`OldPage.kt`).
+  On Internal testing since 30 Dec 2026 01:30 UTC, sent from the branch `claude/kotlin` (PR 7) on Martin's "push to play".
+  Merging waits for Martin's yes to the new wording in `privacy.html`.
+- Impeccable's native Android audit of 2.0.0: 17 of 20, https://claude.ai/artifact/DmiesWuKZPPK1PsaUBZCud (not comparable with the
+  web audit's 18 for 1.1.2). In the first two emulator runs the app closed itself on the first start after the update from 1.1.1;
+  the exact cause was not seen in the log, only that it happened while the old web view was read. Two runs since the change passed.
+- Speech recognition, tested 30 Dec 2026 (`tools/hear/`, report on `claude/hear-report`): Bangor's
+  `techiaith/stt_cy_parakeet_tdt_ctc_110m` (Apache 2.0, its NOTICE must travel with it) picked the right proverb 188 of 189 times
+  from three computer voices, with about half the words misheard; about 130 MB. Good enough for "which proverb", not for marking
+  pronunciation. Not in the app; Martin's decision.
 - About the reviews. Sound guides were checked against Bangor's pronouncing dictionary: 12 proverbs changed. In the guides, `ai` is always
   as in "aisle", `ay` as in "day"; `hl` = ll, `dh` = dd, `kh` = ch, `v` = f.
   Not taken from Gemini: waiting for the sound to start, keeping decoded sounds in memory, a guard for a missing `fromPlay`,
