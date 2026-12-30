@@ -2,6 +2,8 @@ package uk.newbroman.diarhebion
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.os.Handler
+import android.os.Looper
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -42,7 +44,7 @@ object OldPage {
                         } catch (e: Exception) { /* nothing was kept */ }
                         done()
                         WebStorage.getInstance().deleteAllData()
-                        view.post { view.destroy() }
+                        Handler(Looper.getMainLooper()).post(view::destroy)
                     }
                 }
             }
