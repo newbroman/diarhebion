@@ -1,4 +1,4 @@
-"""Can Bangor University's small Welsh speech models tell which of the 63 proverbs is being said?
+"""Can Bangor University's Welsh speech models tell which of the 63 proverbs is being said?
 
 Reads the proverbs as three computer voices say them (branch claude/voice-output). That is the easy case: a learner's
 voice will do worse. For each model it reports the share of words heard wrongly, how often the nearest of the 63
@@ -37,7 +37,7 @@ for model in sys.argv[4:]:
     for v in "012":
         wrong = words = right = 0; off = []; t = time.time()
         for i, p in enumerate(P):
-            got = asr({"raw": sound(f"{sys.argv[2]}/{v}/{i + 1:02d}.mp3"), "sampling_rate": 16000}, generate_kwargs={"language": "cy", "task": "transcribe"})["text"]
+            got = asr({"raw": sound(f"{sys.argv[2]}/{v}/{i + 1:02d}.mp3"), "sampling_rate": 16000}, **({"generate_kwargs": {"language": "cy", "task": "transcribe"}} if "whisper" in model else {}))["text"]
             a, b = plain(got), plain(p)
             wrong += far(a, b); words += len(b)
             d = [far(" ".join(a), " ".join(plain(q))) / max(1, len(" ".join(plain(q)))) for q in P]
