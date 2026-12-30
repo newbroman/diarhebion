@@ -32,7 +32,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "3g" } } }
+    testOptions { unitTests { isIncludeAndroidResources = true; all {
+        it.maxHeapSize = "3g"
+        // Maven Central often refuses GitHub's machines (429); this is Google's copy of it
+        it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+    } } }
 }
 
 dependencies {
