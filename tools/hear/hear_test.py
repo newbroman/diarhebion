@@ -1,13 +1,13 @@
-"""Can Bangor University's Welsh speech models tell which of the 63 proverbs is being said?
+"""Can Bangor University's small Welsh speech model (techiaith/stt_cy_parakeet_tdt_ctc_110m, Apache 2.0) tell which of the 63 proverbs is being said?
 
 Reads the proverbs as three computer voices say them (branch claude/voice-output). That is the easy case: a learner's
 voice will do worse. For each model it reports the share of words heard wrongly, how often the nearest of the 63
 proverbs is the right one, and the time taken. Nothing of the models goes into the app.
-Usage: hear_test.py <proverbs.json> <voice folders> <report.md>
+Usage: hear_test.py <proverbs.json> <voice folders> <report.md> <model.onnx>...
 """
 import json, re, subprocess, sys, time
 import numpy as np
-from transformers import pipeline
+import sherpa_onnx
 
 P = [p["cy"] for p in json.load(open(sys.argv[1], encoding="utf-8"))]
 plain = lambda s: re.sub(r"[^\w' ]", "", s.lower().replace("’", "'")).split()
@@ -30,18 +30,14 @@ def sound(f):
 out = ["| Model | Voice | Words wrong | Right proverb is nearest | Letters off, right proverb (middle, worst tenth) | Seconds each |", "|---|---|---|---|---|---|"]
 heard = {}
 for model in sys.argv[4:]:
-    try:
-        if "parakeet" in model:
-            import nemo.collections.asr as nemo
-            net = nemo.models.ASRModel.from_pretrained(model, map_location="cpu")
-            asr = lambda x, **_: {"text": getattr(r := net.transcribe([x["raw"]], verbose=False)[0], "text", r)}
-        else: asr = pipeline("automatic-speech-recognition", model=model, device="cpu")
-    except Exception as e:
-        out.append(f"| {model} | could not be fetched: {type(e).__name__} {str(e)[:200]!r} | | | | |"); print(out[-1]); continue
+    asr = sherpa_onnx.OfflineRecognizer.from_nemo_ctc(model, tokens=model.rsplit("/", 1)[0] + "/tokens.txt", num_threads=2)
     for v in "012":
         wrong = words = right = 0; off = []; t = time.time()
         for i, p in enumerate(P):
-            got = asr({"raw": sound(f"{sys.argv[2]}/{v}/{i + 1:02d}.mp3"), "sampling_rate": 16000}, **({"generate_kwargs": {"language": "cy", "task": "transcribe"}} if "whisper" in model else {}))["text"]
+            heard_now = asr.create_stream()
+            heard_now.accept_waveform(16000, sound(f"{sys.argv[2]}/{v}/{i + 1:02d}.mp3"))
+            asr.decode_stream(heard_now)
+            got = heard_now.result.text
             a, b = plain(got), plain(p)
             wrong += far(a, b); words += len(b)
             d = [far(" ".join(a), " ".join(plain(q))) / max(1, len(" ".join(plain(q)))) for q in P]

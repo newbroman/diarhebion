@@ -1,4 +1,4 @@
-# Tries Bangor University's Welsh speech models on the 63 proverbs (tools/hear/hear_test.py). The report goes to the
+# Tries Bangor University's small Welsh speech model on the 63 proverbs (tools/hear/hear_test.py). The report goes to the
 # branch "claude/hear-report". It publishes nothing and uses no secrets.
 name: Hear test
 on:
@@ -20,14 +20,16 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet 'transformers<5' numpy 'nemo_toolkit[asr]'
-          mkdir out
-          for m in techiaith/stt_cy_parakeet_tdt_ctc_110m techiaith/wav2vec2-xlsr-53-ft-cy-en; do
-            curl -fsSL "https://huggingface.co/api/models/$m/tree/main" | python3 -c "import json,sys;print('$m',[(f['path'],round(f['size']/1e6)) for f in json.load(sys.stdin) if f['size']>5e5])" | tee -a out/licences.txt || true
-          done
-          curl -fsSL https://huggingface.co/techiaith/stt_cy_parakeet_tdt_ctc_110m/raw/main/README.md -o out/parakeet-card.md || true
-          python tools/hear/hear_test.py android/app/src/main/assets/proverbs.json voices out/report.md techiaith/stt_cy_parakeet_tdt_ctc_110m techiaith/wav2vec2-xlsr-53-ft-cy-en
+          pip install --quiet numpy sherpa-onnx onnxruntime onnx
+          mkdir out && cd out
+          curl -fsSL https://huggingface.co/techiaith/stt_cy_parakeet_tdt_ctc_110m/resolve/main/stt_cy_parakeet_tdt_ctc_110m.tar.gz | tar xz -C ..
+          cd .. && d=$(dirname "$(find . -name model.onnx | head -1)") && cp "$d/NOTICE" "$d/MODEL_CARD.md" out/
+          python -c "
+          import sys
+          from onnxruntime.quantization import quantize_dynamic, QuantType
+          quantize_dynamic(sys.argv[1] + '/model.onnx', sys.argv[1] + '/model.int8.onnx', weight_type=QuantType.QUInt8)" "$d"
+          ls -la "$d" | tee out/sizes.txt
+          python tools/hear/hear_test.py android/app/src/main/assets/proverbs.json voices out/report.md "$d/model.onnx" "$d/model.int8.onnx"
       - if: always()
         run: |
           cd out && git init -q -b claude/hear-report && git add . \
