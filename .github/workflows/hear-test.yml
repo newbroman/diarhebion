@@ -23,10 +23,12 @@ jobs:
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet 'transformers<5' numpy
           mkdir out
-          for m in whisper-tiny-ft-cy-en whisper-base-ft-cv-cy-en-cpp whisper-large-v3-ft-cy-en; do
-            curl -fsSL "https://huggingface.co/api/models/techiaith/$m" | python3 -c "import json,sys;d=json.load(sys.stdin);print('$m','licence:',(d.get('cardData') or {}).get('license'),[t for t in d['tags'] if 'licen' in t],[s['rfilename'] for s in d['siblings']])" | tee -a out/licences.txt || true
+          for a in techiaith DewiBrynJones; do
+            curl -fsSL "https://huggingface.co/api/models?author=$a&search=whisper&full=true&limit=100" | python3 -c "
+          import json,sys
+          for d in json.load(sys.stdin): print(d['id'], [t for t in d['tags'] if 'licen' in t], 'gated' if d.get('gated') else '', d.get('downloads'))" | tee -a out/licences.txt || true
           done
-          python tools/hear/hear_test.py android/app/src/main/assets/proverbs.json voices out/report.md techiaith/whisper-tiny-ft-cy-en
+          python tools/hear/hear_test.py android/app/src/main/assets/proverbs.json voices out/report.md techiaith/whisper-tiny-ft-cy-en DewiBrynJones/whisper-tiny-ft-cy-en techiaith/whisper-base-ft-cv-cy-en
       - if: always()
         run: |
           cd out && git init -q -b claude/hear-report && git add . \

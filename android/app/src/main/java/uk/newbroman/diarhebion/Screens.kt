@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -48,18 +49,16 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
 private const val SITE = "https://newbroman.github.io/diarhebion/"
 private val gap = 10.dp
+private val link = Regex("<a href=\"([^\"]+)\">(.*?)</a>")
 
 /** Buttons side by side where they fit, below each other where they do not. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -293,20 +292,20 @@ fun OrderScreen(model: AppModel, phone: Phone) = Play(model, phone) {
 
 @Composable
 fun Help(model: AppModel, phone: Phone) {
-    val t = texts; val c = inks
+    val t = texts; val c = inks; val browser = LocalUriHandler.current
     LaunchedEffect(Unit) { if (phone.fromPlay) phone.refreshSupport() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp, 14.dp)) {
         Press(t["close"], { model.show(Page.PLAY) })
         Title(t["language"])
         Languages(t.code, model::language)
-        val link = TextLinkStyles(SpanStyle(c.brandText, textDecoration = TextDecoration.Underline))
-        // The help text is headings and paragraphs, one to a line
+        // The help text is headings, paragraphs and a line of links, one to a line
         for (line in t.fill("help", "privacy" to SITE + "privacy.html", "terms" to SITE + "terms.html").split("\n")) {
             if (line.startsWith("<h2>")) Title(line.removeSurrounding("<h2>", "</h2>"))
-            else for (part in line.removeSurrounding("<p>", "</p>").let { if ("href" in it) it.split(" · ") else listOf(it) }) {
-                val linked = "href" in part
-                Say(AnnotatedString.fromHtml(part, link), Modifier.padding(vertical = if (linked) 12.dp else 4.dp))
-            }
+            else if ("<a " in line) Buttons(Modifier.padding(vertical = 8.dp)) {
+                for ((url, label) in link.findAll(line).map { it.destructured }) Press(label, {
+                    try { browser.openUri(url) } catch (e: IllegalArgumentException) { /* no browser on this phone */ }
+                })
+            } else Say(AnnotatedString.fromHtml(line.removeSurrounding("<p>", "</p>")), Modifier.padding(vertical = 6.dp))
         }
         if (phone.canAddWidget) {
             Title(t["widget"])

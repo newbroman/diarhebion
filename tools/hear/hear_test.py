@@ -30,7 +30,10 @@ def sound(f):
 out = ["| Model | Voice | Words wrong | Right proverb is nearest | Letters off, right proverb (middle, worst tenth) | Seconds each |", "|---|---|---|---|---|---|"]
 heard = {}
 for model in sys.argv[4:]:
-    asr = pipeline("automatic-speech-recognition", model=model, device="cpu")
+    try:
+        asr = pipeline("automatic-speech-recognition", model=model, device="cpu")
+    except Exception as e:
+        out.append(f"| {model} | could not be fetched: {type(e).__name__} | | | | |"); print(out[-1]); continue
     for v in "012":
         wrong = words = right = 0; off = []; t = time.time()
         for i, p in enumerate(P):
