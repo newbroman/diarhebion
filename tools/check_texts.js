@@ -16,6 +16,8 @@ for (const l of langs) {
   const { ui, proverbs } = JSON.parse(read(`lang/${l}.json`));
   if (proverbs.length !== P.length) bad.push(`${l}: ${proverbs.length} proverbs`);
   proverbs.forEach((p, i) => ['t', 'lit', 'mean'].forEach(k => { if (!p[k]) bad.push(`${l} ${i + 1}: no ${k}`); }));
+  // English has its sound guide in proverbs.json, and Welsh shows that one
+  proverbs.forEach((p, i) => { if (!p.say !== ['en', 'cy'].includes(l)) bad.push(`${l} ${i + 1}: sound guide`); });
   for (const k in EN) if (!ui[k] || ui[k].length === 0 || Array.isArray(EN[k]) && ui[k].length !== EN[k].length || marks(ui[k]) !== marks(EN[k])) bad.push(`${l}: ${k}`);
   if (!ui.help.includes(String(P.length))) bad.push(`${l}: help gives another number of proverbs`);
 }

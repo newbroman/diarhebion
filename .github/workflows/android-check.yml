@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tools/check_texts.js
+      - run: python3 tools/sounds/make_guides.py --check
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17, cache: gradle }
       - run: ./gradlew :app:recordRoborazziDebug :app:assembleDebug :app:bundleRelease --no-daemon --continue
