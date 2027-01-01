@@ -86,7 +86,7 @@ class ScreensTest(private val lang: String, private val screen: String, private 
         val model = AppModel(app).also { it.sound = sound }
         var bought = ""
         val phone = object : Phone {
-            override val version = "2.0.0 (4)"; override val fromPlay = true; override val canAddWidget = true
+            override val version = "2.1.0 (5)"; override val fromPlay = true; override val canAddWidget = true
             override fun record() = model.record()
             override fun openStorePage() {}
             override fun refreshSupport() { model.support = Support.State(Support.IDS.zip(listOf("£1.99", "£4.99", "£9.99")) { a, b -> Support.Level(a, b) }) }
