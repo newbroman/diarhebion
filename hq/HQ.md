@@ -33,6 +33,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 2.1.0 (code 5), on branch `claude/phonetics`, NOT merged and not on Google Play: how to say each proverb is spelled for readers of each of 12 languages
   (`tools/sounds/`, made from the sounds in Bangor University's pronouncing dictionary and read through by Claude). English keeps Martin's June lines and
   Welsh shows those. Each language has its own key to the letters. The English lines write "ei" and "yw" as "ee"; the new lines follow the dictionary and the recording.
+  Impeccable, the changed parts only: still 17 of 20 (same document as 2.0.0); one minor point left, the key to the letters is small print below the buttons.
 
 ## Martin's decisions
 - 29 Dec 2026: add the app to Google Play through Internal testing.
