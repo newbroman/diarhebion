@@ -82,7 +82,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 3. Tick the shared internal tester list.
 4. Merge, then Actions > Release: kind release, track internal, status draft for the first upload.
 
-Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete draft apps" for this app: remove it once public.
+Steps 1 to 3 are done (29 Dec 2026).
 
 ## Going public
 - 30 Dec 2026, Martin, after trying it on a phone: "both work well , lets take them through to production" (Diarhebion and Wierszyki).
@@ -103,7 +103,7 @@ Steps 1 to 3 are done (29 Dec 2026). The release account has "Edit and delete dr
 - **Sent for Google's review 30 Dec 2026, 22:30 UTC**: 2.0.0 (4) to production, 178 countries, the 11 forms with the answers above, category
   Education, store page in 12 languages. Martin ticked the rating terms personally. Approved and public at 22:39 UTC.
 - Rating questions answered: Yes to digital goods and to educational product; No to random purchases and to everything else.
-- The release account could make the production draft with the rights it has. Once public: remove its "Edit and delete draft apps" right.
+- The release account could make the production draft with the rights it has. Its "Edit and delete draft apps" right was removed on 1 Jan 2027 (Martin saved it).
 - Then promote the build on Internal testing (nothing is rebuilt). Play refuses "completed" on production until the app has been public
   once, so: status draft, then finish it in the Console and send it for review in Publishing overview (as in Polska's `hq/PLAY.md`).
 
