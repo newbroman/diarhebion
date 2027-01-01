@@ -105,7 +105,7 @@ fun Learn(model: AppModel, phone: Phone) {
                 Say(welsh(p.cy), Modifier.weight(1f).padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite; heading() }, Type.welsh)
                 Star(i in model.favourites) { model.favourite(i) }
             }
-            Say(buildAnnotatedString { append(t["sayIt"]); append(guide(p.say)) }, Modifier.padding(top = 6.dp, bottom = 12.dp), color = inks.brandText)
+            Say(buildAnnotatedString { append(t["sayIt"]); append(guide(p, t, i)) }, Modifier.padding(top = 6.dp, bottom = 12.dp), color = inks.brandText)
             Say(t.quote(m.t), style = Type.meaning)
             Aside(t["literally"] + m.lit, Modifier.padding(top = 6.dp))
             HorizontalDivider(Modifier.padding(vertical = 14.dp), color = inks.soft.copy(alpha = .5f))
@@ -202,7 +202,7 @@ fun Cards(model: AppModel, phone: Phone) = Play(model, phone) {
             Say(if (inWelsh) welsh("Cymraeg") else AnnotatedString(t["front"]), style = Type.small, color = c.soft)
             if (inWelsh) {
                 Say(welsh(model.proverbs[i].cy), style = Type.welsh, align = TextAlign.Center)
-                Say(guide(model.proverbs[i].say), color = c.brandText, align = TextAlign.Center)
+                Say(guide(model.proverbs[i], t, i), color = c.brandText, align = TextAlign.Center)
             } else Say(t.quote(m.t), style = Type.welsh, align = TextAlign.Center)
             if (model.turned) Aside(t["literally"] + m.lit, align = TextAlign.Center)
         }

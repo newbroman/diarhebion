@@ -9,11 +9,11 @@ import org.json.JSONObject
 import java.text.Normalizer
 import java.util.Locale
 
-/** A proverb: the Welsh and its sound guide. The order is that of the sound files (assets/audio/01.mp3 and so on). */
+/** A proverb: the Welsh and its sound guide for English readers. The order is that of the sound files (assets/audio/01.mp3 and so on). */
 class Proverb(val cy: String, val say: String)
 
-/** What a proverb means, in the language of the app. */
-class Meaning(val t: String, val lit: String, val mean: String)
+/** What a proverb means, in the language of the app, and how to say it for its readers; English and Welsh have no [say] here. */
+class Meaning(val t: String, val lit: String, val mean: String, val say: String?)
 
 /** The texts of one language, from assets/lang/<code>.json. */
 class Texts(val code: String, private val ui: JSONObject, val meanings: List<Meaning>) {
@@ -45,7 +45,7 @@ class Texts(val code: String, private val ui: JSONObject, val meanings: List<Mea
             val all = JSONObject(read(context, "lang/$code.json"))
             val p = all.getJSONArray("proverbs")
             return Texts(code, all.getJSONObject("ui"), List(p.length()) { i ->
-                p.getJSONObject(i).let { Meaning(it.getString("t"), it.getString("lit"), it.getString("mean")) }
+                p.getJSONObject(i).let { Meaning(it.getString("t"), it.getString("lit"), it.getString("mean"), it.optString("say").ifEmpty { null }) }
             })
         }
 

@@ -30,6 +30,9 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
   Not taken from Gemini: waiting for the sound to start, keeping decoded sounds in memory, a guard for a missing `fromPlay`,
   link attributes (the Android shell already opens links in the browser), hiding the first word's capital in Order (it is a
   helpful first step). Its section 4 is ideas for Martin to choose from.
+- 2.1.0 (code 5), on branch `claude/phonetics`, NOT merged and not on Google Play: how to say each proverb is spelled for readers of each of 12 languages
+  (`tools/sounds/`, made from the sounds in Bangor University's pronouncing dictionary and read through by Claude). English keeps Martin's June lines and
+  Welsh shows those. Each language has its own key to the letters. The English lines write "ei" and "yw" as "ee"; the new lines follow the dictionary and the recording.
 
 ## Martin's decisions
 - 29 Dec 2026: add the app to Google Play through Internal testing.
@@ -43,6 +46,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 30 Dec 2026: "Let's apply all your ideas as the impeccable review of both apps also gone through. When ready, convert to Kotlin and
   then push to play." So the hold is over: all seven ideas, in Kotlin, then Internal testing.
 - 30 Dec 2026, for every app: listening happens inside the app, never in Google's pop-up window. Asking for the microphone is fine.
+- 1 Jan 2027: "make the phonetics for the other languages." Martin asked for lines that say how to pronounce each proverb in every language of the app, not only in English.
 
 ## Where it came from
 - June 2026: two test APKs (GitHub release v1.0), one in English and one in Polish, `com.example.diarhebion`, debug-signed.
@@ -109,7 +113,7 @@ Steps 1 to 3 are done (29 Dec 2026).
 
 ## Not tested
 - On a real phone: Martin tried it on 30 Dec 2026 ("work well"); which parts was not said.
-- The Welsh, the sound guides and the voice's pronunciation, by a Welsh speaker. The other 13 languages, by anyone who speaks them.
+- The Welsh, the sound guides (all 13 spellings) and the voice's pronunciation, by a Welsh speaker. The other 13 languages, by anyone who speaks them.
 - Where a language has its own proverb with the same sense, that one is given as the meaning; the word-for-word line stays literal.
 - A payment.
 - A screen reader.

@@ -109,8 +109,9 @@ fun Look(texts: Texts, content: @Composable () -> Unit) {
 
 /** Welsh words, which a screen reader then says in Welsh. */
 fun welsh(s: String): AnnotatedString = tongue(s, "cy")
-/** The sound guides are written for English readers. */
-fun guide(s: String): AnnotatedString = tongue(s, "en")
+/** How to say a proverb, spelled for readers of the app's language, or else for English readers. */
+fun guide(p: Proverb, texts: Texts, i: Int): AnnotatedString =
+    texts.meanings[i].say?.let { tongue(it, texts.code) } ?: tongue(p.say, "en")
 private fun tongue(s: String, code: String) = buildAnnotatedString { withStyle(SpanStyle(localeList = LocaleList(code))) { append(s) } }
 
 @Composable

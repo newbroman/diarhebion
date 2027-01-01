@@ -1,0 +1,66 @@
+# How each proverb sounds, in the order of proverbs.json. Made from Bangor University's pronouncing dictionary
+# (the package techiaith-g2p), then read through by hand. "." parts syllables, "'" comes before the stressed one.
+# a e i o u @ are short, aa ee ii oo uu long; L = ll, D = dd, T = th, x = ch, v = f, j = the i in "iaith".
+'d@.val dongk a diir @ 'ga.reg
+a voo ben, biid bont
+'ke.nedl heb jaiT, 'ke.nedl heb 'ga.lon
+'go.rai arv, arv disg
+'a.dar or 'in.Liu 'he.dant ir 'in.Le
+hauD 'k@.mod Lee boo 'kar.jad
+gweL huir na 'hui.rax
+niid air 'po.peT 'me.lin
+'dei.parT gwaiT iu ei 'De.xrai
+gweL iin a.'de.rin meun Lau na dai meun Luin
+@ kii a 'g@.varT ni 'vra.Ta
+heb Diu, heb Dim
+treex gwlaad nag 'ar.gluiD
+'k@n.tav ir 've.lin gaif 'va.li
+a Duug ui a Duug vui
+'di.weD @ gaan iur 'gein.jog
+niid daa Lee 'ge.Lir gweL
+heen ben ar @s.'gui.Dai 'i.vank
+gweL 'di.gon na 'gor.mod
+@ gwaiT a 'gan.mol @ 'gweiT.jur
+gweL puiL nag air
+heb ei vai, heb ei 'e.ni
+hauD iu dweid, 'a.noD iu gwneid
+poo 'ka.Lav @ diin, a.'nam.lav ei 'eir.jai
+meun 'in.deb mai nerT
+gweL 'ang.ai na x@.'wi.liD
+@ gwiir @n 'er.bin @ biid
+'hai.arn a 'ho.ga 'hai.arn
+kaas guur na 'xa.ror wlaad ai 'ma.ko
+nes pe.'ne.lin nag 'ar.Durn
+gweL kaar @n @ Liis nag air ar viis
+'k@.vaiL blaiD, 'bi.gail 'di.og
+'gor.mod o 'bu.din a 'da.giT gii
+gweL disg na 'go.lid
+traa moor, traa 'br@.Ton
+'k@m.ri am biiT
+gwint teeg ar ei ool
+main 'bu.ru heen 'wra.geD a fin
+ois @ biid ir jaiT g@m.'raig
+tluus i baub ei 'blen.tin
+paub ai viis Lee boi 'Do.lir
+'aL.weD 'tlo.di, se.'gir.dod
+hiir poob 'a.ros
+hauD 'k@.nai taan ar heen 'ai.luid
+@ mai 'di.weD i 'bo.peT
+k@.'dui.bod Daa, go.'be.niD 'es.muiT
+poob iin @n ool ei 'a.Li
+'go.rai 'k@.voiT, 'je.xid
+braud 'mo.gi iu 'ta.gi
+kint @ kurD dai Diin na dai 'v@.niD
+gweL k@.'m@.dog 'a.gos na braud peL
+dau 'e.to hail ar vrin
+'Lau.er gwiir, gweL ei 'ge.li
+mui a uir @ di.'a.vol am ei vood @n heen
+gwin @ gweel @ vraan ei xiu
+'go.rai 'k@m.ro, 'k@m.ro 'o.Di 'kar.trev
+'ta.ror 'hai.arn traa boon boiT
+@n 'a.rav deeg mai mind @m.'heL
+gweL 'ha.ner na dim
+ad.'wai.nir diin urT ei 'gum.ni
+gweL 's@.nuir na 'x@.voiT
+'go.rai koov, koov Livr
+mai gan 'gloD.jai 'glist.jai
