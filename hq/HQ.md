@@ -30,7 +30,8 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
   Not taken from Gemini: waiting for the sound to start, keeping decoded sounds in memory, a guard for a missing `fromPlay`,
   link attributes (the Android shell already opens links in the browser), hiding the first word's capital in Order (it is a
   helpful first step). Its section 4 is ideas for Martin to choose from.
-- 2.1.0 (code 5), on branch `claude/phonetics`, NOT merged and not on Google Play: how to say each proverb is spelled for readers of each of 12 languages
+- 2.1.1 (code 6), on branch `claude/voice-2`: the recordings changed to voice 1 ("Voice 2" in the samples), Martin's choice.
+- 2.1.0 (code 5), merged (PR 12) and on Internal testing since 1 Jan 2027 on Martin's tap; not public: how to say each proverb is spelled for readers of each of 12 languages
   (`tools/sounds/`, made from the sounds in Bangor University's pronouncing dictionary and read through by Claude). English keeps Martin's June lines and
   Welsh shows those. Each language has its own key to the letters. The English lines write "ei" and "yw" as "ee"; the new lines follow the dictionary and the recording.
   Impeccable, the changed parts only: still 17 of 20 (same document as 2.0.0); one minor point left, the key to the letters is small print below the buttons.
@@ -48,6 +49,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
   then push to play." So the hold is over: all seven ideas, in Kotlin, then Internal testing.
 - 30 Dec 2026, for every app: listening happens inside the app, never in Google's pop-up window. Asking for the microphone is fine.
 - 1 Jan 2027: "make the phonetics for the other languages." Martin asked for lines that say how to pronounce each proverb in every language of the app, not only in English.
+- 1 Jan 2027, on the HQ page: the app should use "Voice 2" (folder 1 on `claude/voice-output`).
 
 ## Where it came from
 - June 2026: two test APKs (GitHub release v1.0), one in English and one in Polish, `com.example.diarhebion`, debug-signed.
@@ -68,7 +70,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - New voice: Bangor University, `cy_en_GB-bu_tts-bangor-cc0-medium`, CC0, warm-started from Piper's
   `en_US-ljspeech-medium` (its card: trained from scratch on LJ Speech, public domain; both cards read 29 Dec 2026)
   (https://huggingface.co/techiaith/cy_en_GB-bu_tts). Only finished recordings are in the app. Three voices exist (0, 1, 2);
-  the app has voice 0.
+  the app had voice 0 up to 2.1.0 and has voice 1 from 2.1.1.
 - Fonts: SIL Open Font License, text in `assets/OFL.txt`.
 
 ## Against the shared baseline
