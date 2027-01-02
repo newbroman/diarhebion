@@ -50,6 +50,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
 - 30 Dec 2026, for every app: listening happens inside the app, never in Google's pop-up window. Asking for the microphone is fine.
 - 1 Jan 2027: "make the phonetics for the other languages." Martin asked for lines that say how to pronounce each proverb in every language of the app, not only in English.
 - 1 Jan 2027, on the HQ page: the app should use "Voice 2" (folder 1 on `claude/voice-output`).
+- 2 Jan 2027: releases must not depend on the L14. Builds and uploads run on GitHub; anything left for Martin must work from any browser or phone.
 
 ## Where it came from
 - June 2026: two test APKs (GitHub release v1.0), one in English and one in Polish, `com.example.diarhebion`, debug-signed.
@@ -64,7 +65,7 @@ The record of the app "Diarhebion" (Welsh proverbs). Written 29 Dec 2026 by its 
   it was made from the "lessac" voice, whose licence allows research only
   (https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html). On 17 Dec 2026 Piper retrained the voice
   from `hifi_tts_92` (Hi-Fi TTS, CC BY 4.0), so today's version does not have that problem but needs a credit.
-  The June app also carried espeak-ng, which is GPL. The two June APKs are still public on the release v1.0. Martin said on 2 Jan 2027 to delete them; cloud sessions may not, so Martin does it by hand.
+  The June app also carried espeak-ng, which is GPL. The two June APKs were deleted from the release v1.0 on 2 Jan 2027, by Martin.
 - Both voices come from the same source, Bangor University's own Welsh recordings (`techiaith/bu-tts-cy-en`, now marked CC0),
   as Martin remembered. Only the older Piper version added the "lessac" base.
 - New voice: Bangor University, `cy_en_GB-bu_tts-bangor-cc0-medium`, CC0, warm-started from Piper's
